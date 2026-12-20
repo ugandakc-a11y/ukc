@@ -134,7 +134,7 @@ def page(title, body, current="", depth=0, desc=""):
 <meta name="description" content="{esc(desc)}">
 <meta property="og:title" content="{esc(full)}">
 <meta property="og:description" content="{esc(desc)}">
-<meta property="og:image" content="https://ugandakc.all.ug/{PHOTO}140186808744_01.jpg">
+<meta property="og:image" content="https://ugandakc.all.ug/{PHOTO}church_exterior.jpg">
 <link rel="icon" href="{up}assets/favicon.svg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -296,7 +296,7 @@ QUICK = [("about.html", "교회 소개", "church"), ("about.html#greeting", "담
          ("mission.html", "선교 사역", "hands"), ("news.html", "교회 소식", "news"),
          ("gallery.html", "사진첩", "photo"), ("life.html", "우간다 생활정보", "globe"), ("visit.html", "오시는 길", "pin")]
 
-SLIDES = [("140186808744_01.jpg", "은혜의 샘이 넘치는<br>아름다운 교회", "2000년부터 캄팔라에서 한인 가정과 선교사님, 이 땅의 이웃이 함께 예배합니다.", "about.html", "교회 소개 보기"),
+SLIDES = [("church_exterior.jpg", "은혜의 샘이 넘치는<br>아름다운 교회", "2000년부터 캄팔라에서 한인 가정과 선교사님, 이 땅의 이웃이 함께 예배합니다.", "about.html", "교회 소개 보기"),
           ("140187288995_09.jpg", "빅토리아 호수 너머<br>섬마을로 갑니다", "부칼리 섬과 부카야 섬에 진료소를 세우고 의료 선교를 이어 왔습니다.", "mission.html", "선교 사역 보기"),
           ("221115946686_01.jpg", "사랑과 기쁨을 주는<br>행복한 교회", "해마다 우간다의 한인 선교사님들을 초청해 함께 예배하고 교제합니다.", "news.html", "교회 소식 보기")]
 
