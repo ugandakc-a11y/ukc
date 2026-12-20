@@ -266,3 +266,15 @@ h1,h2,h3{letter-spacing:-.025em}
 
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* life guide */
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:40px 0 8px}
+.toc a{text-decoration:none;font-size:14.5px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);background:var(--paper)}
+.toc a:hover{border-color:var(--amber);color:#9A6417}
+.guide{margin:0;max-width:760px}
+.guide div{padding:14px 0;border-bottom:1px dashed var(--line)}
+.guide div:first-child{padding-top:0}
+.guide dt{font-weight:600;color:var(--forest);margin-bottom:4px}
+.guide dd{margin:0}
+.sources{margin:0;padding-left:18px;max-width:760px}
+.sources li{margin:4px 0}

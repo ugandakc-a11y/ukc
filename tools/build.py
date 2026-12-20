@@ -106,7 +106,7 @@ NAV = [("about.html", "교회 소개", [("about.html#greeting", "담임목사 �
        ("worship.html", "예배 안내", [("worship.html", "예배와 모임 시간"), ("worship.html#annual", "연간 일정"), ("worship.html#feasts", "절기 예배 기록")]),
        ("mission.html", "선교 사역", [("mission.html#medical", "의료 선교"), ("mission.html#water", "물 사역"), ("mission.html#island", "섬 선교"), ("mission.html#share", "이웃 나눔")]),
        ("news.html", "교회 소식", [("news.html", "전체 소식"), ("gallery.html", "사진첩")]),
-       ("life.html", "우간다 생활정보", [("life.html#living", "우간다 생활"), ("life.html#mission-trip", "단기선교 안내"), ("life.html#school", "자녀 교육"), ("life.html#travel", "여행")]),
+       ("life.html", "우간다 생활정보", [("life.html#safety", "안전과 여행경보"), ("life.html#visa", "비자와 입국"), ("life.html#health", "건강과 예방접종"), ("life.html#school", "자녀 교육"), ("life.html#embassy", "대사관 연락처")]),
        ("visit.html", "오시는 길", [])]
 
 MARK = ('<svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">'
@@ -154,7 +154,7 @@ def page(title, body, current="", depth=0, desc=""):
 {body}
 </main>
 <nav class="related" aria-label="관련 사이트"><div class="wrap">
-<a href="{BLOG}">우간다 한인교회 네이버 블로그</a><a href="{up}posts/140187289016.html">주우간다 대한민국 대사관 안내</a><a href="{up}posts/140187289066.html">우간다 한글학교</a><a href="{up}posts/140187289069.html">국제학교 안내</a><a href="{up}life.html#mission-trip">단기선교 준비</a>
+<a href="{BLOG}">우간다 한인교회 네이버 블로그</a><a href="{up}life.html#embassy">주우간다 대한민국 대사관</a><a href="{up}posts/140187289066.html">우간다 한글학교</a><a href="{up}posts/140187289069.html">국제학교 안내</a><a href="{up}life.html#visa">비자·입국 안내</a>
 </div></nav>
 <footer class="site-foot">
 <div class="wrap foot-main">
@@ -262,6 +262,7 @@ def build_posts():
                   (f'<a href="{newer["logNo"]}.html">다음 글: {esc(newer["title"].strip())}</a>' if newer else "<span></span>") + "</div>"
         section = {"13": ("mission.html", "선교 사역"), "16": ("life.html", "우간다 생활정보"), "17": ("life.html", "우간다 생활정보"),
                    "18": ("life.html", "우간다 생활정보"), "19": ("life.html", "우간다 생활정보")}.get(p["cat"], ("news.html", "교회 소식"))
+        oldnote = '<p class="note">2013년에 쓴 글이라 지금과 다를 수 있습니다. <a href="../life.html">최신 우간다 생활정보</a>를 함께 확인하세요.</p>' if p["cat"] in ("16", "17", "18", "19") else ""
         first_text = next((b["text"] for b in p.get("blocks", []) if "text" in b), "")
         html_ = f"""<article class="article">
 <div class="crumb"><a href="../{section[0]}">{section[1]}</a></div>
@@ -270,7 +271,7 @@ def build_posts():
 <div class="body">
 {chr(10).join(body)}
 </div>
-{'' if p.get('source') == 'drive' else f'<p class="source">네이버 블로그에서 옮겨 온 글입니다. <a href="{p["url"]}">원문 보기</a></p>'}
+{oldnote}{'' if p.get('source') == 'drive' else f'<p class="source">네이버 블로그에서 옮겨 온 글입니다. <a href="{p["url"]}">원문 보기</a></p>'}
 {nav}
 </article>"""
         write(f"posts/{p['logNo']}.html", page(p["title"].strip(), html_, section[0], depth=1,
@@ -315,8 +316,8 @@ def build_home():
     tiles = "".join(f'<a class="mission" href="mission.html#{k}">{img(fn, t)}<h3>{t}</h3><p>{d}</p></a>' for k, t, d, fn in MISSIONS)
     boards = (board("교회 소식", "news.html", [p for p in POSTS if p["cat"] in ("12", "21") and ok(p)][:5]) +
               board("선교 소식", "mission.html", [p for p in POSTS if p["cat"] == "13" and ok(p)][:5]) +
-              board("우간다 생활", "life.html#living", [p for p in POSTS if p["cat"] in ("16", "18", "19") and ok(p)][:5]) +
-              board("단기선교 안내", "life.html#mission-trip", [p for p in POSTS if p["cat"] == "17" and ok(p)][:5]))
+              board("우간다 생활", "life.html#archive", [p for p in POSTS if p["cat"] in ("16", "18", "19") and ok(p)][:5]) +
+              board("단기선교 안내", "life.html#archive", [p for p in POSTS if p["cat"] == "17" and ok(p)][:5]))
     gal = [p for p in POSTS if p["cat"] == "12" and len(p["images"]) >= 5][:8]
     gallery = "".join(f'<a class="album" href="{post_url(p)}">{img(p["images"][0], "")}<span>{esc(p["title"].strip())}</span></a>' for p in gal)
     body = f"""<h1 class="sr">{CHURCH['name']}</h1>
@@ -419,7 +420,7 @@ def build_mission():
 <div class="wrap">{''.join(secs)}
 <section class="two" id="partners"><h2>함께한 교회와 기관</h2><div class="prose">
 <p>UBF 베데스다 병원(임현석 선교사), 물라고 국립병원 현지 의사들, 마케레레 의과대학생, 대구 은천교회, 창원왕성교회 단기선교팀, 뉴욕 뉴하트 미션교회, 안산동산교회(Good Partners), KEMAN 선교회와 함께 사역했습니다.</p>
-<p>단기선교를 준비하신다면 <a href="life.html#mission-trip">단기선교 안내</a>를 먼저 읽어 주세요.</p></div></section>
+<p>단기선교를 준비하신다면 <a href="life.html">우간다 생활정보</a>에서 비자·여행경보·예방접종을 먼저 확인해 주세요.</p></div></section>
 </div>"""
     write("mission.html", page("선교 사역", body, "mission.html"))
 
@@ -434,18 +435,83 @@ def build_news():
     write("news.html", page("교회 소식", body, "news.html"))
 
 # ---------- 생활정보 ----------
+LIFE_UPDATED = "2026년 12월 20일"
+
+# 2026년 12월 기준으로 새로 확인한 생활정보. 바뀌면 이 목록만 고치면 됩니다.
+LIFE_GUIDE = [
+ ("safety", "안전과 여행경보", [
+   ("한국 외교부", "우간다 전 지역에 <b>특별여행주의보</b>가 내려져 있습니다. 2026년 5월 에볼라 확산으로 기존 2단계(여행자제)에서 올렸고, 12월 초에도 연장됐습니다. 방문 전 해외안전여행 누리집(0404.go.kr)에서 최신 단계를 꼭 확인하세요."),
+   ("에볼라", "2026년 5월 콩고민주공화국에서 번진 분디부교형 에볼라로 우간다에서도 20명이 확진됐지만, 8월 말 세계보건기구가 우간다 내 유행 종료를 선언했습니다. 이웃 콩고민주공화국에서는 아직 유행이 이어지고 있어 서부 국경 지역은 특히 주의가 필요합니다."),
+   ("치안", "캄팔라 등 큰 도시에서 강도·주거침입 같은 범죄가 일어나고, 테러 위협도 있습니다. 밤길 이동과 귀중품 노출을 피하고, 사람이 많이 모이는 곳에서는 주변을 살펴 주세요."),
+ ]),
+ ("visa", "비자와 입국", [
+   ("전자비자 필수", "한국 국적자는 출발 전 우간다 이민청 전자비자 누리집(visas.immigration.go.ug)에서 미리 신청해야 합니다. 2026년 3월 발표된 무비자 40개국 명단에 한국은 없습니다."),
+   ("요금과 기간", "단수 관광비자는 50달러(은행 수수료 별도)이고 최대 3개월 체류할 수 있습니다. 승인 후 90일 안에 입국하지 않으면 취소되어 다시 신청해야 합니다."),
+   ("준비 서류", "6개월 이상 남은 여권 사본, 여권 사진, 여행 일정, 숙소 예약(또는 머물 주소) 등을 영어로 올립니다. 승인되면 입국할 때 지문과 사진을 등록합니다."),
+   ("장기 체류", "선교사·직장인·학생은 목적에 맞는 체류 허가가 따로 필요합니다. 소속 단체나 학교와 먼저 상의하세요."),
+ ]),
+ ("health", "건강과 예방접종", [
+   ("황열", "2026년 10월 이민청 공지로 황열 예방접종 증명서는 더 이상 입국 필수 서류가 아닙니다. 다만 우간다 전역에 황열 위험이 있어 접종은 여전히 권장되고, 다른 아프리카 나라로 이동할 때 요구될 수 있으니 접종 증명서를 챙기는 것이 좋습니다."),
+   ("말라리아", "우간다 전역이 말라리아 위험 지역입니다. 단기 방문자는 출국 전 여행의학 진료에서 예방약을 처방받고, 모기장과 기피제를 쓰세요. 귀국 후 열이 나면 의사에게 아프리카에 다녀왔다고 꼭 말하고 말라리아 검사를 받으세요."),
+   ("그 밖의 접종", "A형·B형 간염, 장티푸스, 파상풍 등은 출국 최소 한두 달 전에 여행의학 진료에서 상담받는 것이 좋습니다."),
+ ]),
+ ("money", "돈과 환율", [
+   ("화폐", "우간다 실링(UGX)을 씁니다. 2026년 하반기에는 1달러가 대략 3,600~3,800실링 사이에서 움직였습니다. 환전 직전에 환율을 다시 확인하세요."),
+   ("달러 환전", "고액권(100달러)이 환율을 더 잘 받습니다. 오래되거나 찢어진 지폐는 받지 않는 곳이 많으니 깨끗한 최근 발행 지폐를 가져오세요."),
+   ("모바일 머니", "현지에서는 MTN 모바일머니(MoMo)와 에어텔 머니를 가게·택시 결제에 널리 씁니다."),
+ ]),
+ ("flight", "항공편", [
+   ("한국에서 가는 길", "인천에서 엔테베(EBB) 직항은 없고, 한 번 갈아타는 노선이 일반적입니다. 에티오피아항공(아디스아바바 경유, 17시간 안팎), 에미레이트(두바이), 카타르항공(도하), 터키항공(이스탄불), 에티하드(아부다비) 등이 운항합니다."),
+   ("공항", "엔테베 국제공항에서 캄팔라 시내까지는 보통 40분~1시간 걸립니다. 교회가 있는 루보와는 엔테베 도로 쪽이라 공항에서 비교적 가깝습니다."),
+ ]),
+ ("living", "생활 기반", [
+   ("전기", "2025년 3월 말 민간 회사 우메메(Umeme)의 20년 운영권이 끝나고, 국영 우간다전력배전공사(UEDCL)가 전기 공급을 맡고 있습니다. 시내에서도 정전이 있을 수 있어 많은 가정이 발전기나 태양광·배터리를 함께 씁니다."),
+   ("물", "캄팔라는 상수도가 대부분 들어오지만 수돗물은 끓이거나 정수해서 드세요. 지방은 지하수나 빗물, 급수차에 의존하는 곳이 많습니다."),
+   ("장보기", "캄팔라에는 대형 쇼핑몰과 슈퍼마켓, 재래시장이 있어 생필품은 대부분 구할 수 있습니다. 한국 식재료는 일부 아시아 마트에서 구할 수 있지만 종류가 적습니다."),
+ ]),
+ ("school", "자녀 교육", [
+   ("국제학교", "캄팔라에는 30곳 가까운 국제학교가 있습니다. 대표적인 곳은 우간다국제학교(ISU, IB 과정, 교회와 같은 루보와 지역), 캄팔라국제학교(KISU, 옛 카비라), 아가칸 학교, 레인보우 국제학교, 헤리티지 국제학교(기독교 학교) 등입니다. 학비와 입학 일정은 학교마다 달라 직접 문의해야 합니다."),
+   ("한글학교", "우간다 한글학교는 토요일 오전 9시에 교회에서 모입니다. 자세한 내용은 교회로 문의해 주세요."),
+ ]),
+ ("travel", "여행과 국립공원", [
+   ("입장료", "우간다야생동물청(UWA) 2024–2026 요금표 기준 외국인 비거주자 성인 입장료는 퀸 엘리자베스 국립공원 40달러, 머치슨 폭포 국립공원 45달러입니다. 거주자 요금은 더 낮습니다. 새 요금표가 나올 수 있으니 출발 전 확인하세요."),
+   ("고릴라 트래킹", "브윈디·음가힝가 고릴라 트래킹 허가는 외국인 비거주자 기준 800달러이고, 2026년부터 4·5·11월 비수기에는 600달러입니다. 허가는 몇 달 전에 마감되는 경우가 많습니다."),
+ ]),
+ ("embassy", "주우간다 대한민국 대사관", [
+   ("주소", "Plot 14, Ternan Road, Nakasero, Kampala (P.O.Box 27278)"),
+   ("연락처", '전화 <a href="tel:+256414500197">+256-414-500-197/8</a> · 이메일 <a href="mailto:emb.kampala@mofa.go.kr">emb.kampala@mofa.go.kr</a>'),
+   ("근무 시간", "월–목 07:45–16:00 (점심 12:30–13:30), 금 07:45–11:30. 사건·사고 같은 긴급 상황은 대사관 대표번호로 연락하세요."),
+ ]),
+]
+
+LIFE_SOURCES = [
+ ("외교부 해외안전여행", "https://www.0404.go.kr"),
+ ("우간다 이민청 – 관광비자 안내", "https://www.immigration.go.ug/services/tourist-visa"),
+ ("우간다 전자비자 신청", "https://visas.immigration.go.ug"),
+ ("주우간다 대한민국 대사관 – 위치·연락처", "https://uga.mofa.go.kr/ug-en/wpge/m_10289/contents.do"),
+ ("WHO 아프리카 – 우간다 에볼라 유행 종료", "https://www.afro.who.int/countries/uganda/news/uganda-ends-ebola-outbreak-following-completion-42-day-countdown"),
+ ("미국 CDC – 에볼라 현황", "https://www.cdc.gov/ebola/situation-summary/index.html"),
+ ("질병관리청 – 해외여행 감염병 정보", "https://kdca.go.kr/kdca/5488/subview.do"),
+ ("우간다야생동물청(UWA)", "https://ugandawildlife.org"),
+]
+
 def build_life():
-    sec = [("living", "우간다 생활", ["16"], "환전, 물과 전기, 장보기, 비자, 의료처럼 우간다에 처음 오신 분이 묻는 것들입니다."),
-           ("mission-trip", "단기선교 안내", ["17"], "항공편과 비자, 예방접종, 차량 렌트, 주요 사역 준비입니다."),
-           ("school", "자녀 교육", ["19"], "한글학교와 국제학교 정보입니다."),
-           ("travel", "여행", ["18"], "")]
-    out = []
-    for k, t, cats, d in sec:
-        items = [p for p in POSTS if p["cat"] in cats and p["logNo"] not in EMPTY]
-        out.append(f'<section class="two" id="{k}"><h2>{t}</h2><div>{f"<p style=margin-top:0>{d}</p>" if d else ""}{post_list(items, data=False)}</div></section>')
-    body = f"""<div class="page-head"><div class="wrap"><h1 class="page-title">우간다 생활정보</h1><p>교회가 블로그에 정리해 온 생활·여행 정보입니다.</p></div></div>
-<div class="wrap"><p class="note">2013년에 쓴 글이 많습니다. 비자 요금, 환율, 예방접종 규정처럼 바뀔 수 있는 내용은 대사관이나 공식 안내로 꼭 다시 확인하세요.</p>{''.join(out)}</div>"""
-    write("life.html", page("우간다 생활정보", body, "life.html"))
+    toc = "".join(f'<a href="#{k}">{t}</a>' for k, t, _ in LIFE_GUIDE)
+    secs = []
+    for k, t, items in LIFE_GUIDE:
+        dl = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in items)
+        secs.append(f'<section class="two" id="{k}"><h2>{t}</h2><dl class="guide">{dl}</dl></section>')
+    src = "".join(f'<li><a href="{u}">{n}</a></li>' for n, u in LIFE_SOURCES)
+    old = [p for p in POSTS if p["cat"] in ("16", "17", "18", "19") and p["logNo"] not in EMPTY]
+    body = f"""<div class="page-head"><div class="wrap"><h1 class="page-title">우간다 생활정보</h1><p>{LIFE_UPDATED} 기준으로 공식 자료를 확인해 정리했습니다.</p></div></div>
+<div class="wrap">
+<nav class="toc" aria-label="생활정보 목차">{toc}<a href="#archive">지난 블로그 글</a></nav>
+<p class="note">비자, 여행경보, 요금처럼 자주 바뀌는 내용이 많습니다. 출발 전에 아래 출처의 공식 안내를 꼭 다시 확인하세요.</p>
+{''.join(secs)}
+<section class="two" id="sources"><h2>출처</h2><ul class="sources">{src}</ul></section>
+<section class="two" id="archive"><h2>지난 블로그 글</h2><div><p style="margin-top:0">2013년에 교회 블로그에 쓴 생활·단기선교 글입니다. 기록으로 남겨 두었고, 요금과 규정은 위의 최신 정보를 따라 주세요.</p>{post_list(old, data=False)}</div></section>
+</div>"""
+    write("life.html", page("우간다 생활정보", body, "life.html", desc="우간다 비자, 여행경보, 건강, 환율, 항공편, 국제학교 정보를 2026년 12월 기준으로 정리했습니다."))
 
 # ---------- 오시는 길 ----------
 def build_visit():
