@@ -135,7 +135,7 @@ def page(title, body, current="", depth=0, desc=""):
 <meta name="description" content="{esc(desc)}">
 <meta property="og:title" content="{esc(full)}">
 <meta property="og:description" content="{esc(desc)}">
-<meta property="og:image" content="{up}{PHOTO}140186808744_01.jpg">
+<meta property="og:image" content="https://ugandakc.all.ug/{PHOTO}140186808744_01.jpg">
 <link rel="icon" href="{up}assets/favicon.svg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
