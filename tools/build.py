@@ -11,6 +11,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POSTS = json.load(open(os.path.join(ROOT, "content/posts.json"), encoding="utf-8"))
 PHOTO = "assets/photos/"
 BLOG = "https://blog.naver.com/ugandakc"
+import hashlib
+def _ver(rel):
+    return hashlib.md5(open(os.path.join(ROOT, rel), "rb").read()).hexdigest()[:8]
+CSSV, JSV = _ver("assets/css/style.css"), _ver("assets/js/site.js")
 
 CHURCH = {
     "name": "우간다 한인교회",
@@ -137,7 +141,7 @@ def page(title, body, current="", depth=0, desc=""):
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="{up}assets/css/style.css">
+<link rel="stylesheet" href="{up}assets/css/style.css?v={CSSV}">
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -160,7 +164,7 @@ def page(title, body, current="", depth=0, desc=""):
 </div>
 <div class="foot-bottom"><div class="wrap"><span>© {CHURCH['en']}</span><span>2013–2018 네이버 블로그 글을 옮겨 왔습니다.</span></div></div>
 </footer>
-<script src="{up}assets/js/site.js"></script>
+<script src="{up}assets/js/site.js?v={JSV}"></script>
 </body>
 </html>
 """
