@@ -1,0 +1,39 @@
+// 모바일 메뉴
+(function(){
+  var t=document.querySelector('.nav-toggle'),n=document.querySelector('.nav');
+  if(t&&n){t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o)})}
+})();
+
+// 사진이 아직 없을 때 자리 표시
+document.querySelectorAll('img[data-photo]').forEach(function(img){
+  img.addEventListener('error',function(){
+    var d=document.createElement('div');d.className='missing';d.textContent='사진 준비 중';
+    if(img.className)d.className+=' '+img.className;
+    img.replaceWith(d);
+  },{once:true});
+});
+
+// 사진 크게 보기
+(function(){
+  var imgs=document.querySelectorAll('.article figure img');
+  if(!imgs.length||!window.HTMLDialogElement)return;
+  var dlg=document.createElement('dialog');dlg.className='lightbox';
+  dlg.innerHTML='<button type="button">닫기</button><img alt="">';
+  document.body.appendChild(dlg);
+  var big=dlg.querySelector('img');
+  dlg.querySelector('button').onclick=function(){dlg.close()};
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+  imgs.forEach(function(i){i.addEventListener('click',function(){big.src=i.src;big.alt=i.alt;dlg.showModal()})});
+})();
+
+// 소식 필터
+(function(){
+  var bar=document.querySelector('.filters');if(!bar)return;
+  var items=document.querySelectorAll('.post-list li');
+  bar.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    bar.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    var f=b.dataset.filter;
+    items.forEach(function(li){li.hidden=!(f==='all'||li.dataset.year===f||li.dataset.cat===f)});
+  });
+})();

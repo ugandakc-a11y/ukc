@@ -1,0 +1,171 @@
+/* 우간다 한인교회 — Kampala roof tile × Lake Victoria */
+:root{
+  --lake:#0F4C5C;      /* 빅토리아 호수 */
+  --lake-deep:#0A3440;
+  --leaf:#4F7A28;      /* 바나나잎 */
+  --tile:#C8642A;      /* 교회 주황 지붕 */
+  --ink:#1B2421;
+  --muted:#5B6862;
+  --mist:#EAF1EE;
+  --line:#D5E0DB;
+  --paper:#FFFFFF;
+  --serif:"Gowun Batang","Nanum Myeongjo",serif;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --wrap:1120px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.75;word-break:keep-all;overflow-wrap:break-word}
+img{max-width:100%;display:block}
+a{color:var(--lake)}
+a:hover{color:var(--tile)}
+:focus-visible{outline:3px solid var(--tile);outline-offset:2px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:#fff;padding:8px 12px;z-index:99}
+
+/* header */
+.site-head{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:20}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand-mark{width:38px;height:38px;flex:none}
+.brand-name{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.1}
+.brand-name small{display:block;font-family:var(--sans);font-weight:500;font-size:12px;color:var(--muted);letter-spacing:.02em}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:6px;font-size:15.5px;font-weight:500}
+.nav a:hover{background:var(--mist);color:var(--lake)}
+.nav a[aria-current=page]{color:var(--lake);box-shadow:inset 0 -2px 0 var(--tile);border-radius:0}
+.nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:6px;padding:8px 12px;font:inherit;font-size:15px}
+@media (max-width:900px){
+  .nav-toggle{display:block}
+  .nav{display:none;position:absolute;left:0;right:0;top:72px;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;padding:8px 16px 16px}
+  .nav.open{display:flex}
+  .nav a{padding:12px 8px;border-bottom:1px solid var(--mist)}
+}
+
+/* hero */
+.hero{position:relative;background:var(--lake-deep);color:#fff;overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero .wrap{position:relative;padding-top:120px;padding-bottom:72px;min-height:560px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(36px,6vw,68px);line-height:1.2;margin:0 0 20px;max-width:15em;text-wrap:balance}
+.hero p{font-size:19px;max-width:36em;margin:0;opacity:.95}
+.hero .since{align-self:flex-start;margin-bottom:22px;font-size:15px;border-top:2px solid var(--tile);padding-top:6px}
+
+/* worship strip on home */
+.times{background:var(--mist)}
+.times .wrap{display:grid;grid-template-columns:240px 1fr;gap:32px;padding-top:44px;padding-bottom:44px;align-items:start}
+.times h2{font-family:var(--serif);font-size:28px;margin:0;line-height:1.3}
+.times h2 + p{margin:8px 0 0;color:var(--muted);font-size:15px}
+.time-list{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0;border-top:1px solid var(--line)}
+.time-list div{padding:14px 16px 14px 0;border-bottom:1px solid var(--line)}
+.time-list dt{font-weight:600}
+.time-list dd{margin:0;color:var(--lake);font-size:15.5px}
+@media (max-width:900px){.time-list{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.times .wrap{grid-template-columns:1fr;gap:16px}}
+
+/* sections */
+.section{padding:80px 0}
+.section.tint{background:var(--mist)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px;flex-wrap:wrap}
+.section-head h2,.page-title{font-family:var(--serif);font-size:clamp(28px,3.6vw,40px);line-height:1.3;margin:0}
+.section-head p{margin:6px 0 0;color:var(--muted);max-width:40em}
+.more{font-weight:600;text-decoration:none;white-space:nowrap}
+
+/* greeting */
+.greet{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+.greet figure{margin:0}
+.greet img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;background:var(--mist)}
+.greet blockquote{margin:0;font-family:var(--serif);font-size:clamp(22px,2.6vw,30px);line-height:1.6}
+.greet .sign{margin-top:24px;color:var(--muted)}
+@media (max-width:760px){.greet{grid-template-columns:1fr;gap:28px}.greet img{aspect-ratio:16/10}}
+
+/* ministry tiles */
+.mission-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.mission{text-decoration:none;color:var(--ink)}
+.mission img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;background:var(--line)}
+.mission h3{font-family:var(--serif);font-size:21px;margin:14px 0 4px}
+.mission p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.65}
+.mission:hover h3{color:var(--lake)}
+@media (max-width:900px){.mission-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.mission-grid{grid-template-columns:1fr}}
+
+/* post list */
+.post-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.post-list li{border-bottom:1px solid var(--line)}
+.post-list a{display:grid;grid-template-columns:120px 1fr 96px;gap:20px;align-items:center;padding:16px 0;text-decoration:none;color:var(--ink)}
+.post-list a:hover .t{color:var(--lake);text-decoration:underline}
+.post-list time{color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
+.post-list .t{font-weight:500}
+.post-list .c{font-size:13.5px;color:var(--muted)}
+.post-list img{width:96px;height:64px;object-fit:cover;border-radius:3px;background:var(--mist)}
+@media (max-width:600px){.post-list a{grid-template-columns:1fr 80px}.post-list time{grid-column:1;grid-row:2;font-size:13.5px}.post-list .t{grid-column:1;grid-row:1}.post-list img{grid-column:2;grid-row:1/3;width:80px;height:60px}}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 28px}
+.filters button{font:inherit;font-size:15px;border:1px solid var(--line);background:#fff;padding:6px 14px;border-radius:999px;cursor:pointer;color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--lake);border-color:var(--lake);color:#fff}
+
+/* page */
+.page-head{background:var(--mist);padding:56px 0 40px}
+.page-head p{color:var(--muted);margin:10px 0 0;max-width:42em}
+.crumb{font-size:14.5px;margin-bottom:10px;color:var(--muted)}
+.crumb a{color:var(--muted)}
+.prose{max-width:720px}
+.prose h2{font-family:var(--serif);font-size:28px;margin:56px 0 16px;line-height:1.35}
+.prose h3{font-size:19px;margin:32px 0 8px}
+.prose p{margin:0 0 1em}
+.two{display:grid;grid-template-columns:240px 1fr;gap:40px;padding:56px 0;border-bottom:1px solid var(--line)}
+.two:last-child{border-bottom:0}
+.two > h2{font-family:var(--serif);font-size:26px;margin:0;line-height:1.35}
+@media (max-width:760px){.two{grid-template-columns:1fr;gap:16px}}
+
+/* timeline — a real sequence */
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:92px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.timeline li{display:grid;grid-template-columns:76px 1fr;gap:34px;padding:10px 0;position:relative}
+.timeline li::after{content:"";position:absolute;left:87px;top:20px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--lake)}
+.timeline li.key::after{background:var(--tile);border-color:var(--tile)}
+.timeline time{font-variant-numeric:tabular-nums;color:var(--lake);font-weight:600;text-align:right}
+.timeline span{display:block}
+.timeline small{color:var(--muted)}
+
+/* tables */
+.table{width:100%;border-collapse:collapse;font-size:16px}
+.table th,.table td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.table thead th{border-bottom:2px solid var(--ink);font-weight:600}
+.table td:first-child{font-weight:600;white-space:nowrap}
+.table-scroll{overflow-x:auto}
+
+/* article */
+.article{max-width:760px;margin:0 auto;padding:48px 24px 80px}
+.article h1{font-family:var(--serif);font-size:clamp(28px,4vw,42px);line-height:1.3;margin:0 0 12px}
+.meta{color:var(--muted);font-size:15px;margin-bottom:36px;display:flex;gap:16px;flex-wrap:wrap}
+.article .body p{margin:0 0 .9em;white-space:pre-line}
+.article figure{margin:20px 0 24px}
+.article figure img{width:100%;border-radius:3px;background:var(--mist);cursor:zoom-in}
+.article .source{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+.article .pager{display:flex;justify-content:space-between;gap:16px;margin-top:24px;font-size:15.5px}
+.missing{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:var(--mist);color:var(--muted);font-size:14px;border-radius:3px}
+
+/* gallery for posts with many photos & lightbox */
+.lightbox{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+.lightbox::backdrop{background:rgba(6,20,26,.9)}
+.lightbox img{max-width:96vw;max-height:88vh;object-fit:contain}
+.lightbox button{position:fixed;top:14px;right:16px;font:inherit;font-size:16px;background:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer}
+
+/* visit */
+.visit-card{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.visit-card dl{margin:0}
+.visit-card dt{font-weight:600;margin-top:18px}
+.visit-card dd{margin:2px 0 0;color:var(--ink)}
+@media (max-width:760px){.visit-card{grid-template-columns:1fr}}
+
+.note{border-left:3px solid var(--tile);padding:10px 16px;background:#fff;color:var(--muted);font-size:15px;margin:24px 0}
+
+/* footer */
+.site-foot{background:var(--lake-deep);color:#D6E4E0;padding:48px 0;font-size:15px}
+.site-foot .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+.site-foot strong{font-family:var(--serif);font-size:19px;color:#fff;display:block;margin-bottom:8px}
+.site-foot a{color:#fff}
+.site-foot p{margin:0 0 6px}
+@media (max-width:760px){.site-foot .wrap{grid-template-columns:1fr}}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

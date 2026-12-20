@@ -1,0 +1,407 @@
+#!/usr/bin/env python3
+"""우간다 한인교회 홈페이지 생성기.
+
+content/posts.json(네이버 블로그에서 옮겨 온 글)을 읽어 정적 HTML을 만듭니다.
+사용법: python3 tools/build.py
+"""
+import json, os, re, html
+from datetime import date
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+POSTS = json.load(open(os.path.join(ROOT, "content/posts.json"), encoding="utf-8"))
+PHOTO = "assets/photos/"
+BLOG = "https://blog.naver.com/ugandakc"
+
+CHURCH = {
+    "name": "우간다 한인교회",
+    "en": "Uganda Korean Church",
+    "pastor": "오성욱 목사",
+    "phone": "+256-772-303437",
+    "phone_local": "0772-303437",
+    "pobox": "P.O.Box 27092, Kampala, Uganda",
+    "area": "캄팔라 루바가(Lubaga) 지역",
+    "motto": ["은혜의 샘이 넘치는 아름다운 교회", "사랑과 기쁨을 주는 행복한 교회", "내일을 내다보는 희망찬 교회"],
+}
+
+WORSHIP = [  # 2018년도 예배안내 글 기준
+    ("주일예배", "주일 오전 11시"),
+    ("삼일 밤 예배", "수요일 오후 8시 30분"),
+    ("구역예배", "금요일, 구역마다 자유롭게"),
+    ("유·초등부 예배", "주일 오후 1시"),
+    ("중·고등부 모임", "주일 오후 1시"),
+    ("청년부", "주일 오후 1시 · 토요 성경모임"),
+    ("찬양팀", "토요일 오후 1시"),
+    ("한글학교", "토요일 오전 9시"),
+]
+
+ANNUAL = [  # 2018 연간계획표 글을 월별로 정리
+    ("1월", "신년예배(1월 1일 11시, 성찬식) · 설립감사예배(둘째 주일) · 구역헌신예배 · 구역별 대심방"),
+    ("2월", "새벽기도회 · 구역헌신예배 · 구역별 대심방"),
+    ("3월", "새벽기도회 · 구역헌신예배 · 전도회 헌신예배(셋째 주일, 강사 초청) · 부활절 특별기도회(마지막 주간)"),
+    ("4월", "새벽기도회 · 부활절(첫째 주일, 성례식) · 구역헌신예배"),
+    ("5월", "새벽기도회 · 찬양대 헌신예배 · 어린이주일 · 어버이주일(만 61세 이상 어르신 선물)"),
+    ("6월", "새벽기도회 · 제직부서 헌신예배 · 임직투표 공동의회(안수집사·권사)"),
+    ("7월", "새벽기도회 · 제직부서 헌신예배 · 여름성경학교 · 중고등부·청년부 수련회"),
+    ("8월", "새벽기도회 · 제직부서 헌신예배"),
+    ("9월", "새벽기도회 · 제직부서 헌신예배 · 임직식(셋째 주일)"),
+    ("10월", "새벽기도회 · 제직부서 헌신예배 · 친선체육대회(한인 선교사 초청)"),
+    ("11월", "새벽기도회 · 추수감사주일(성례식) · 직원 임명 · 제직헌신예배 · 예결산 공동의회"),
+    ("12월", "새벽기도회 · 구역헌신예배 · 성탄절 발표회(24일) · 성탄절예배(25일 11시)"),
+]
+
+HISTORY = [  # 우간다한인교회 역사 글
+    ("2000.01", "설립예배", "부남와야 MEN 선교부 교실을 빌려 선교사 가정과 성도들이 첫 예배를 드림. 정영현 목사 초대 목사로 시무", True),
+    ("2000.10", "정영현 목사 사면, 유건종 목사 임시목사 부임 및 사면", "", False),
+    ("2001.01", "선교사 봉사체제로 교회 운영", "2~4개월씩 임시목사: 배상호·박일규·권오학·이정식 목사", False),
+    ("2001.12", "한인교회 협력위원회 발족", "", False),
+    ("2002.07", "오성욱 목사 담임목사 부임", "7월 1일 부임, 7월 7일 루바가 지역으로 교회 이전", True),
+    ("2002.09", "수요예배 개설, 한국학교 수업을 한인교회에서 시작", "", False),
+    ("2004.02", "금요기도회 개설", "", False),
+    ("2004.08", "담임목사 위임식 및 성전 기공예배", "", True),
+    ("2006.06", "교회 담장 공사 시작", "", False),
+    ("2007.01", "예배당 기초공사 시작", "", False),
+    ("2007.05", "부칼리 섬 선교 시작, 진료소 건축 시작", "", False),
+    ("2007.08", "입당예배", "", True),
+    ("2008.01", "찬양대 조직, 목사관 완공", "", False),
+    ("2008.02", "한인교회 헌당식", "", True),
+    ("2009.11", "부칼리 섬 진료소 완공예배", "", False),
+    ("2012.03", "교육관 기공예배", "", False),
+    ("2012.10", "교육관 완공예배", "", True),
+]
+
+CAT = {"12": "교회 행사", "21": "부서·모임", "13": "선교 사역", "16": "우간다 생활", "17": "단기선교 안내",
+       "18": "여행", "19": "교육", "1": "교회 안내", "6": "교회 안내", "7": "교회 안내", "8": "교회 안내",
+       "9": "교회 안내", "20": "교회 안내"}
+
+def mission_group(p):
+    t = p["title"]
+    if re.search("정수기|우물", t): return "water"
+    if re.search("의료|헬스케어|부칼리|부카야|선교봉사|선교지 가는|현지학교|단기 선교팀", t): return "medical"
+    return "share"
+
+MISSIONS = [
+    ("medical", "의료 선교", "빅토리아 호수의 섬마을과 지역 교회를 찾아가 진료하고 약을 나눕니다. 2009년 부칼리 섬에 진료소를 세웠습니다.", "221314690536_01.jpg"),
+    ("water", "물 사역", "장애인 가정, 국립병원 무료 병동, 호숫가 마을에 정수기를 보급하고 물이 먼 마을에 우물을 팝니다.", "220681500150_01.jpg"),
+    ("island", "섬 선교", "부칼리 섬과 부카야 섬에 진료소·교회·공동 화장실을 세우고 정기적으로 방문합니다.", "140187288995_01.jpg"),
+    ("share", "이웃 나눔", "성탄 선물 나눔, 어르신 신발 선물, 바자회 수익금 전달로 이웃과 선교사님을 돕습니다.", "221164798546_01.jpg"),
+]
+
+EMPTY = {p["logNo"] for p in POSTS if not p["images"] and len(p["text"].strip(" .")) < 5}
+
+def esc(s): return html.escape(s or "", quote=True)
+
+def ymd(d):
+    y, m, dd = [int(x) for x in re.findall(r"\d+", d)[:3]]
+    return date(y, m, dd)
+
+for p in POSTS:
+    p["d"] = ymd(p["date"])
+POSTS.sort(key=lambda p: (p["d"], p["logNo"]), reverse=True)
+BY = {p["logNo"]: p for p in POSTS}
+
+NAV = [("about.html", "교회 소개"), ("worship.html", "예배 안내"), ("mission.html", "선교 사역"),
+       ("news.html", "교회 소식"), ("life.html", "우간다 생활정보"), ("visit.html", "오시는 길")]
+
+MARK = ('<svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">'
+        '<path d="M4 20 L20 7 L36 20" fill="none" stroke="#C8642A" stroke-width="4" stroke-linejoin="round"/>'
+        '<rect x="18" y="1" width="4" height="10" fill="#0F4C5C"/><rect x="15" y="3.5" width="10" height="3.5" fill="#0F4C5C"/>'
+        '<path d="M8 22 v14 h24 v-14" fill="none" stroke="#0F4C5C" stroke-width="3"/>'
+        '<path d="M8 31 q6 -4 12 0 t12 0" fill="none" stroke="#4F7A28" stroke-width="2.5"/></svg>')
+
+def page(title, body, current="", depth=0, desc=""):
+    up = "../" * depth
+    nav = "".join(f'<a href="{up}{h}"{" aria-current=page" if h == current else ""}>{t}</a>' for h, t in NAV)
+    full = f"{title} | {CHURCH['name']}" if title != CHURCH["name"] else f"{CHURCH['name']} {CHURCH['en']}"
+    desc = desc or "우간다 캄팔라에 있는 한인교회입니다. 2000년 설립, 매주일 오전 11시 예배."
+    return f"""<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{esc(full)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta property="og:title" content="{esc(full)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:image" content="{up}{PHOTO}140186808744_01.jpg">
+<link rel="icon" href="{up}assets/favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="{up}assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site-head"><div class="wrap">
+<a class="brand" href="{up}index.html">{MARK}<span class="brand-name">{CHURCH['name']}<small>{CHURCH['en']} · Kampala</small></span></a>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">메뉴</button>
+<nav class="nav" id="nav" aria-label="주 메뉴">{nav}</nav>
+</div></header>
+<main id="main">
+{body}
+</main>
+<footer class="site-foot"><div class="wrap">
+<div><strong>{CHURCH['name']}</strong>
+<p>{CHURCH['area']} · {CHURCH['pobox']}</p>
+<p>전화 <a href="tel:{CHURCH['phone'].replace('-', '')}">{CHURCH['phone']}</a> · 담임 {CHURCH['pastor']}</p></div>
+<div><p>주일예배 오전 11시</p><p>수요 삼일예배 오후 8시 30분</p></div>
+<div><p><a href="{BLOG}">네이버 블로그</a></p><p>이전 블로그 글(2013–2018)을 옮겨 왔습니다.</p></div>
+</div></footer>
+<script src="{up}assets/js/site.js"></script>
+</body>
+</html>
+"""
+
+def img(fn, alt, cls="", depth=0, lazy=True):
+    up = "../" * depth
+    return (f'<img src="{up}{PHOTO}{fn}" alt="{esc(alt)}" data-photo{" class=" + chr(34) + cls + chr(34) if cls else ""}'
+            f'{" loading=lazy" if lazy else ""} decoding="async">')
+
+def post_url(p, depth=0):
+    return ("../" * depth) + f"posts/{p['logNo']}.html"
+
+def thumb(p):
+    return p["images"][0] if p["images"] else None
+
+def post_list(items, depth=0, data=True):
+    out = ['<ul class="post-list">']
+    for p in items:
+        th = thumb(p)
+        timg = img(th, "", depth=depth) if th else '<span></span>'
+        attrs = f' data-year="{p["d"].year}" data-cat="{CAT.get(p["cat"], "")}"' if data else ""
+        out.append(f'<li{attrs}><a href="{post_url(p, depth)}"><time datetime="{p["d"].isoformat()}">'
+                   f'{p["d"].year}.{p["d"].month:02d}.{p["d"].day:02d}</time>'
+                   f'<span><span class="t">{esc(p["title"].strip())}</span><br><span class="c">{CAT.get(p["cat"], "")} · 사진 {len(p["images"])}장</span></span>'
+                   f'{timg}</a></li>')
+    out.append("</ul>")
+    return "\n".join(out)
+
+END = tuple(".!?~^…)\"'”’다요죠네:]>") 
+
+def rejoin(t):
+    # 블로그 편집기가 문장 중간에 넣은 줄바꿈을 이어 붙임
+    lines = t.split("\n"); out = []
+    for ln in lines:
+        s = ln.strip()
+        if out and s and not s.startswith("|"):
+            j = len(out) - 1
+            while j >= 0 and not out[j].strip(): j -= 1
+            prev = out[j].strip() if j >= 0 else ""
+            if prev and not prev.startswith("|") and not prev.endswith(END) and not prev.startswith(("▲", "-", "*")) and len(prev) > 12:
+                del out[j + 1:]
+                out[j] = prev + " " + s
+                continue
+        out.append(ln)
+    return "\n".join(out)
+
+def text_html(t):
+    t = rejoin(t)
+    # 블로그의 표(| a | b |)는 표로, 나머지는 문단으로
+    parts, buf, rows = [], [], []
+    def flush_p():
+        if buf:
+            parts.append("<p>" + esc("\n".join(buf)).strip() + "</p>"); buf.clear()
+    def flush_t():
+        if rows:
+            body = "".join("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in r) + "</tr>" for r in rows if any(r))
+            if body: parts.append(f'<div class="table-scroll"><table class="table">{body}</table></div>')
+            rows.clear()
+    for line in t.split("\n"):
+        if line.startswith("|") and line.endswith("|"):
+            flush_p()
+            cells = [c.strip() for c in line.strip("|").split("|")]
+            rows.append([c for c in cells if c])
+        elif not line.strip():
+            flush_t(); flush_p()
+        else:
+            flush_t(); buf.append(line)
+    flush_t(); flush_p()
+    return "\n".join(parts)
+
+def write(rel, content):
+    path = os.path.join(ROOT, rel)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    open(path, "w", encoding="utf-8").write(content)
+
+# ---------- 글 페이지 ----------
+def build_posts():
+    seq = [p for p in POSTS if p["logNo"] not in EMPTY]
+    for i, p in enumerate(POSTS):
+        body = []
+        for b in p.get("blocks", []):
+            if "img" in b:
+                body.append(f'<figure>{img(b["img"], p["title"].strip() + " 사진", depth=1)}</figure>')
+            else:
+                body.append(text_html(b["text"]))
+        if not body:
+            body.append("<p>원래 블로그에도 본문이 비어 있던 글입니다.</p>")
+        if p.get("videos"):
+            body.append('<p>원래 글에 동영상이 있습니다. 아래 원문 링크에서 볼 수 있습니다.</p>')
+        nav = ""
+        if p in seq:
+            j = seq.index(p)
+            newer = seq[j - 1] if j > 0 else None
+            older = seq[j + 1] if j + 1 < len(seq) else None
+            nav = '<div class="pager">' + (f'<a href="{older["logNo"]}.html">이전 글: {esc(older["title"].strip())}</a>' if older else "<span></span>") + \
+                  (f'<a href="{newer["logNo"]}.html">다음 글: {esc(newer["title"].strip())}</a>' if newer else "<span></span>") + "</div>"
+        section = {"13": ("mission.html", "선교 사역"), "16": ("life.html", "우간다 생활정보"), "17": ("life.html", "우간다 생활정보"),
+                   "18": ("life.html", "우간다 생활정보"), "19": ("life.html", "우간다 생활정보")}.get(p["cat"], ("news.html", "교회 소식"))
+        first_text = next((b["text"] for b in p.get("blocks", []) if "text" in b), "")
+        html_ = f"""<article class="article">
+<div class="crumb"><a href="../{section[0]}">{section[1]}</a></div>
+<h1>{esc(p['title'].strip())}</h1>
+<div class="meta"><time datetime="{p['d'].isoformat()}">{p['d'].year}년 {p['d'].month}월 {p['d'].day}일</time><span>{CAT.get(p['cat'], '')}</span><span>사진 {len(p['images'])}장</span></div>
+<div class="body">
+{chr(10).join(body)}
+</div>
+<p class="source">네이버 블로그에서 옮겨 온 글입니다. <a href="{p['url']}">원문 보기</a></p>
+{nav}
+</article>"""
+        write(f"posts/{p['logNo']}.html", page(p["title"].strip(), html_, section[0], depth=1,
+                                               desc=re.sub(r"\s+", " ", first_text)[:140]))
+
+# ---------- 홈 ----------
+def build_home():
+    news = [p for p in POSTS if p["cat"] in ("12", "21", "13") and p["logNo"] not in EMPTY][:6]
+    times = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in WORSHIP)
+    tiles = "".join(f'<a class="mission" href="mission.html#{k}">{img(fn, t)}<h3>{t}</h3><p>{d}</p></a>' for k, t, d, fn in MISSIONS)
+    body = f"""<section class="hero">
+{img("140186808744_01.jpg", "주황 지붕의 우간다 한인교회 전경", "hero-img", lazy=False)}
+<div class="wrap">
+<span class="since">2000년부터 캄팔라에서</span>
+<h1>은혜의 샘이 넘치는<br>아름다운 교회</h1>
+<p>우간다에 사는 한인 가정과 선교사님, 그리고 이 땅의 이웃이 함께 예배하는 교회입니다.</p>
+</div>
+</section>
+<section class="times" aria-labelledby="t-h"><div class="wrap">
+<div><h2 id="t-h">예배 시간</h2><p>처음 오셔도 편하게 오세요.</p></div>
+<dl class="time-list">{times}</dl>
+</div></section>
+<section class="section"><div class="wrap greet">
+<figure>{img("140186807194_01.jpg", "오성욱 담임목사")}</figure>
+<div><blockquote>“땅 끝에서 주님의 이름으로 문안드립니다. 우간다 한인교회가 이곳 한인 사회와 현지인들에게 참된 하나님의 사랑과 기쁨이 되기를 소망합니다.”</blockquote>
+<p class="sign">담임목사 오성욱 · <a href="about.html#greeting">인사말 전문 읽기</a></p></div>
+</div></section>
+<section class="section tint"><div class="wrap">
+<div class="section-head"><div><h2>선교 사역</h2><p>교회 밖으로 나가 물과 약과 말씀을 나눕니다.</p></div><a class="more" href="mission.html">사역 전체 보기</a></div>
+<div class="mission-grid">{tiles}</div>
+</div></section>
+<section class="section"><div class="wrap">
+<div class="section-head"><div><h2>교회 소식</h2></div><a class="more" href="news.html">소식 전체 보기</a></div>
+{post_list(news, data=False)}
+</div></section>"""
+    write("index.html", page(CHURCH["name"], body, ""))
+
+# ---------- 교회 소개 ----------
+def build_about():
+    greet = BY["140186807194"]["text"]
+    hist = "".join(f'<li class="{"key" if k else ""}"><time>{d}</time><div><span>{esc(t)}</span>{f"<small>{esc(n)}</small>" if n else ""}</div></li>' for d, t, n, k in HISTORY)
+    fac = BY["140187411680"]
+    fac_figs = "".join(f'<figure>{img(b["img"], "교회 시설 사진")}</figure>' if "img" in b else f'<p>{esc(b["text"])}</p>' for b in fac["blocks"])
+    body = f"""<div class="page-head"><div class="wrap"><h1 class="page-title">교회 소개</h1><p>우간다 한인교회는 2000년 1월 캄팔라에서 설립되었습니다.</p></div></div>
+<div class="wrap">
+<section class="two" id="greeting"><h2>담임목사 인사말</h2><div class="prose">
+<figure style="margin:0 0 24px;max-width:360px">{img("140186807194_01.jpg", "오성욱 담임목사")}</figure>
+{text_html(greet)}</div></section>
+<section class="two" id="vision"><h2>교회 표어</h2><div class="prose">
+{''.join(f'<p style="font-family:var(--serif);font-size:24px;margin:0 0 8px">{m}</p>' for m in CHURCH['motto'])}
+<p style="margin-top:20px">이 교회를 통해 많은 한인과 현지인들이 하나님을 만나고, 주 안에서 한 형제·자매가 되어 이 땅을 향한 하나님의 꿈을 함께 펼쳐 가기를 소망합니다.</p>
+<figure style="margin:24px 0 0">{img("140186808744_02.jpg", "우간다 한인교회")}</figure>
+</div></section>
+<section class="two" id="history"><h2>교회 연혁</h2><ol class="timeline">{hist}</ol></section>
+<section class="two" id="facility"><h2>교회 시설</h2><div class="prose article" style="padding:0;margin:0">{fac_figs}</div></section>
+<section class="two" id="past"><h2>지난 사진</h2><div class="prose article" style="padding:0;margin:0">
+{''.join(f'<figure>{img(b["img"], "지난 교회 사진")}</figure>' if "img" in b else f'<p>{esc(b["text"])}</p>' for b in BY["140187288990"]["blocks"])}
+</div></section>
+<section class="two" id="groups"><h2>부서와 모임</h2><div class="prose">
+<h3>찬양대</h3><p>주일 예배 찬양을 맡습니다. 찬양팀은 토요일 오후 1시에 연습합니다. <a href="posts/140187353695.html">찬양대 사진</a></p>
+<h3>주일학교</h3><p>유·초등부는 주일 오후 1시에 예배하고, 해마다 여름성경학교를 엽니다. <a href="posts/140195977817.html">2013 여름성경학교</a></p>
+<h3>중·고등부</h3><p>방학이면 케냐와 우간다 곳곳에서 공부하던 아이들이 모여 연합 수련회를 엽니다. <a href="posts/140193151546.html">수련회 이야기</a></p>
+<h3>청년부</h3><p>토요일 성경 모임과 주일 예배 후 모임이 있습니다. <a href="posts/221040300843.html">청년부 모임</a></p>
+<h3>여전도회·남전도회</h3><p>성탄 나눔과 바자회를 맡아 이웃을 섬깁니다. <a href="posts/221164798546.html">크리스마스 나눔</a></p>
+<h3>미용 봉사</h3><p>한국인 머리 손질이 쉽지 않은 우간다에서 사모님이 성도와 선교사님의 머리를 잘라 드립니다.</p>
+</div></section>
+</div>"""
+    write("about.html", page("교회 소개", body, "about.html"))
+
+# ---------- 예배 안내 ----------
+def build_worship():
+    rows = "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in WORSHIP)
+    ann = "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in ANNUAL)
+    body = f"""<div class="page-head"><div class="wrap"><h1 class="page-title">예배 안내</h1><p>담임목사 {CHURCH['pastor']} · 문의 {CHURCH['phone_local']}</p></div></div>
+<div class="wrap">
+<section class="two"><h2>예배와 모임</h2><div class="table-scroll"><table class="table"><thead><tr><th>예배</th><th>시간</th></tr></thead><tbody>{rows}</tbody></table>
+<p class="note">2018년 예배안내 기준입니다. 방문 전에 교회로 한 번 확인해 주세요.</p></div></section>
+<section class="two"><h2>연간 일정</h2><div class="table-scroll"><table class="table"><thead><tr><th>월</th><th>예배와 행사</th></tr></thead><tbody>{ann}</tbody></table>
+<p class="note">매월 첫째 주일에는 구역 또는 부서별 헌신예배를 드립니다. 2018 연간계획표를 바탕으로 정리했습니다.</p></div></section>
+<section class="two"><h2>절기 예배 기록</h2>{post_list([p for p in POSTS if re.search("부활|추수|성탄|크리스마스|신년|세족", p["title"]) and p["cat"] == "12"], data=False)}</section>
+</div>"""
+    write("worship.html", page("예배 안내", body, "worship.html"))
+
+# ---------- 선교 ----------
+def build_mission():
+    m = [p for p in POSTS if p["cat"] == "13" and p["logNo"] not in EMPTY]
+    groups = {"medical": [], "water": [], "share": [], "island": []}
+    for p in m:
+        g = mission_group(p)
+        groups[g].append(p)
+        if re.search("부칼리|부카야", p["title"]): groups["island"].append(p)
+    groups["medical"] = [p for p in groups["medical"] if p not in groups["island"]] or groups["medical"]
+    secs = []
+    for k, t, d, fn in MISSIONS:
+        secs.append(f'<section class="two" id="{k}"><h2>{t}</h2><div><p style="margin-top:0;max-width:40em">{d}</p>{post_list(groups[k], data=False)}</div></section>')
+    body = f"""<div class="page-head"><div class="wrap"><h1 class="page-title">선교 사역</h1><p>한인 선교사님들, 베데스다 병원, 후원 교회와 함께 우간다 곳곳을 찾아갑니다.</p></div></div>
+<div class="wrap">{''.join(secs)}
+<section class="two" id="partners"><h2>함께한 교회와 기관</h2><div class="prose">
+<p>UBF 베데스다 병원(임현석 선교사), 물라고 국립병원 현지 의사들, 마케레레 의과대학생, 대구 은천교회, 창원왕성교회 단기선교팀, 뉴욕 뉴하트 미션교회, 안산동산교회(Good Partners), KEMAN 선교회와 함께 사역했습니다.</p>
+<p>단기선교를 준비하신다면 <a href="life.html#mission-trip">단기선교 안내</a>를 먼저 읽어 주세요.</p></div></section>
+</div>"""
+    write("mission.html", page("선교 사역", body, "mission.html"))
+
+# ---------- 소식 ----------
+def build_news():
+    items = [p for p in POSTS if p["cat"] in ("12", "21") and p["logNo"] not in EMPTY]
+    years = sorted({p["d"].year for p in items}, reverse=True)
+    btn = '<button type="button" data-filter="all" aria-pressed="true">전체</button>' + \
+          "".join(f'<button type="button" data-filter="{y}" aria-pressed="false">{y}</button>' for y in years)
+    body = f"""<div class="page-head"><div class="wrap"><h1 class="page-title">교회 소식</h1><p>예배, 행사, 부서 모임 이야기 {len(items)}편입니다.</p></div></div>
+<section class="section"><div class="wrap"><div class="filters" role="group" aria-label="연도별로 보기">{btn}</div>{post_list(items)}</div></section>"""
+    write("news.html", page("교회 소식", body, "news.html"))
+
+# ---------- 생활정보 ----------
+def build_life():
+    sec = [("living", "우간다 생활", ["16"], "환전, 물과 전기, 장보기, 비자, 의료처럼 우간다에 처음 오신 분이 묻는 것들입니다."),
+           ("mission-trip", "단기선교 안내", ["17"], "항공편과 비자, 예방접종, 차량 렌트, 주요 사역 준비입니다."),
+           ("school", "자녀 교육", ["19"], "한글학교와 국제학교 정보입니다."),
+           ("travel", "여행", ["18"], "")]
+    out = []
+    for k, t, cats, d in sec:
+        items = [p for p in POSTS if p["cat"] in cats and p["logNo"] not in EMPTY]
+        out.append(f'<section class="two" id="{k}"><h2>{t}</h2><div>{f"<p style=margin-top:0>{d}</p>" if d else ""}{post_list(items, data=False)}</div></section>')
+    body = f"""<div class="page-head"><div class="wrap"><h1 class="page-title">우간다 생활정보</h1><p>교회가 블로그에 정리해 온 생활·여행 정보입니다.</p></div></div>
+<div class="wrap"><p class="note">2013년에 쓴 글이 많습니다. 비자 요금, 환율, 예방접종 규정처럼 바뀔 수 있는 내용은 대사관이나 공식 안내로 꼭 다시 확인하세요.</p>{''.join(out)}</div>"""
+    write("life.html", page("우간다 생활정보", body, "life.html"))
+
+# ---------- 오시는 길 ----------
+def build_visit():
+    body = f"""<div class="page-head"><div class="wrap"><h1 class="page-title">오시는 길</h1><p>캄팔라 루바가 지역에 있습니다.</p></div></div>
+<section class="section"><div class="wrap visit-card">
+<figure style="margin:0">{img("140186812083_01.jpg", "우간다 한인교회 약도")}</figure>
+<dl>
+<dt>교회</dt><dd>{CHURCH['name']} ({CHURCH['en']})</dd>
+<dt>지역</dt><dd>{CHURCH['area']}</dd>
+<dt>우편 주소</dt><dd>{CHURCH['pobox']}</dd>
+<dt>전화</dt><dd><a href="tel:{CHURCH['phone'].replace('-', '')}">{CHURCH['phone']}</a></dd>
+<dt>담임목사</dt><dd>{CHURCH['pastor']}</dd>
+<dt>주일예배</dt><dd>주일 오전 11시</dd>
+</dl>
+</div>
+<div class="wrap"><p class="note">주일에는 운동장을 주차장으로 씁니다. 처음 오시는 분은 전화로 길을 물어 주세요.</p></div></section>"""
+    write("visit.html", page("오시는 길", body, "visit.html"))
+
+def build_favicon():
+    svg = MARK.replace(' class="brand-mark"', ' xmlns="http://www.w3.org/2000/svg"').replace(' aria-hidden="true"', "")
+    write("assets/favicon.svg", svg)
+
+if __name__ == "__main__":
+    build_posts(); build_home(); build_about(); build_worship(); build_mission(); build_news(); build_life(); build_visit(); build_favicon()
+    print(f"글 {len(POSTS)}편, 페이지 생성 완료")
