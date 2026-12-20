@@ -29,11 +29,31 @@ document.querySelectorAll('img[data-photo]').forEach(function(img){
 // 소식 필터
 (function(){
   var bar=document.querySelector('.filters');if(!bar)return;
-  var items=document.querySelectorAll('.post-list li');
+  var items=document.querySelectorAll('.post-list li, .albums .album');
   bar.addEventListener('click',function(e){
     var b=e.target.closest('button');if(!b)return;
     bar.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
     var f=b.dataset.filter;
     items.forEach(function(li){li.hidden=!(f==='all'||li.dataset.year===f||li.dataset.cat===f)});
   });
+})();
+
+// 첫 화면 슬라이드
+(function(){
+  var slides=document.querySelectorAll('[data-slide]');if(slides.length<2)return;
+  var dots=document.querySelectorAll('.hero .dots button'),pause=document.querySelector('.hero .pause');
+  var i=0,timer=null,reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(n){
+    slides[i].classList.remove('is-on');slides[i].setAttribute('aria-hidden','true');
+    slides[i].querySelectorAll('a').forEach(function(a){a.tabIndex=-1});dots[i].removeAttribute('aria-current');
+    i=(n+slides.length)%slides.length;
+    var s=slides[i],im=s.querySelector('img[loading=lazy]');if(im)im.loading='eager';
+    s.classList.add('is-on');s.removeAttribute('aria-hidden');s.querySelectorAll('a').forEach(function(a){a.tabIndex=0});
+    dots[i].setAttribute('aria-current','true');
+  }
+  function play(){timer=setInterval(function(){show(i+1)},6500);pause.textContent='멈춤';pause.setAttribute('aria-label','자동 넘김 멈추기')}
+  function stop(){clearInterval(timer);timer=null;pause.textContent='재생';pause.setAttribute('aria-label','자동 넘김 다시 시작')}
+  dots.forEach(function(d){d.addEventListener('click',function(){show(+d.dataset.go);if(timer){stop();play()}})});
+  pause.addEventListener('click',function(){timer?stop():play()});
+  if(reduce)stop();else play();
 })();

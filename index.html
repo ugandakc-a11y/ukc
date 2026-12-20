@@ -11,57 +11,60 @@
 <link rel="icon" href="assets/favicon.svg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
+<div class="util"><div class="wrap"><span>주일예배 오전 11시 · 수요 삼일예배 오후 8시 30분</span><span><a href="tel:+256772303437">+256-772-303437</a><a href="https://blog.naver.com/ugandakc">네이버 블로그</a></span></div></div>
 <header class="site-head"><div class="wrap">
-<a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20 L20 7 L36 20" fill="none" stroke="#C8642A" stroke-width="4" stroke-linejoin="round"/><rect x="18" y="1" width="4" height="10" fill="#0F4C5C"/><rect x="15" y="3.5" width="10" height="3.5" fill="#0F4C5C"/><path d="M8 22 v14 h24 v-14" fill="none" stroke="#0F4C5C" stroke-width="3"/><path d="M8 31 q6 -4 12 0 t12 0" fill="none" stroke="#4F7A28" stroke-width="2.5"/></svg><span class="brand-name">우간다 한인교회<small>Uganda Korean Church · Kampala</small></span></a>
+<a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20 L20 7 L36 20" fill="none" stroke="#C98A2B" stroke-width="4" stroke-linejoin="round"/><rect x="18" y="1" width="4" height="10" fill="#23412F"/><rect x="15" y="3.5" width="10" height="3.5" fill="#23412F"/><path d="M8 22 v14 h24 v-14" fill="none" stroke="#23412F" stroke-width="3"/><path d="M8 31 q6 -4 12 0 t12 0" fill="none" stroke="#7A9A5B" stroke-width="2.5"/></svg><span class="brand-name">우간다 한인교회<small>Uganda Korean Church · Kampala</small></span></a>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">메뉴</button>
-<nav class="nav" id="nav" aria-label="주 메뉴"><a href="about.html">교회 소개</a><a href="worship.html">예배 안내</a><a href="mission.html">선교 사역</a><a href="news.html">교회 소식</a><a href="life.html">우간다 생활정보</a><a href="visit.html">오시는 길</a></nav>
+<nav class="nav" id="nav" aria-label="주 메뉴"><ul class=menu><li><a class=top href="about.html">교회 소개</a><ul class=sub><li><a href="about.html#greeting">담임목사 인사말</a></li><li><a href="about.html#vision">교회 표어</a></li><li><a href="about.html#history">교회 연혁</a></li><li><a href="about.html#facility">교회 시설</a></li><li><a href="about.html#groups">부서와 모임</a></li></ul></li><li><a class=top href="worship.html">예배 안내</a><ul class=sub><li><a href="worship.html">예배와 모임 시간</a></li><li><a href="worship.html#annual">연간 일정</a></li><li><a href="worship.html#feasts">절기 예배 기록</a></li></ul></li><li><a class=top href="mission.html">선교 사역</a><ul class=sub><li><a href="mission.html#medical">의료 선교</a></li><li><a href="mission.html#water">물 사역</a></li><li><a href="mission.html#island">섬 선교</a></li><li><a href="mission.html#share">이웃 나눔</a></li></ul></li><li><a class=top href="news.html">교회 소식</a><ul class=sub><li><a href="news.html">전체 소식</a></li><li><a href="gallery.html">사진첩</a></li></ul></li><li><a class=top href="life.html">우간다 생활정보</a><ul class=sub><li><a href="life.html#living">우간다 생활</a></li><li><a href="life.html#mission-trip">단기선교 안내</a></li><li><a href="life.html#school">자녀 교육</a></li><li><a href="life.html#travel">여행</a></li></ul></li><li><a class=top href="visit.html">오시는 길</a></li></ul></nav>
 </div></header>
 <main id="main">
-<section class="hero">
-<img src="assets/photos/140186808744_01.jpg" alt="주황 지붕의 우간다 한인교회 전경" data-photo class="hero-img" decoding="async">
-<div class="wrap">
-<span class="since">2000년부터 캄팔라에서</span>
-<h1>은혜의 샘이 넘치는<br>아름다운 교회</h1>
-<p>우간다에 사는 한인 가정과 선교사님, 그리고 이 땅의 이웃이 함께 예배하는 교회입니다.</p>
-</div>
+<h1 class="sr">우간다 한인교회</h1>
+<section class="hero" aria-roledescription="carousel" aria-label="교회 소개 화면">
+<div class="slide is-on" data-slide aria-roledescription="slide" aria-label="1 / 3">
+<img src="assets/photos/140186808744_01.jpg" alt="" data-photo class="hero-img" decoding="async">
+<div class="wrap"><span class="since">Since 2000 · Kampala, Uganda</span><h2 class="hero-title">은혜의 샘이 넘치는<br>아름다운 교회</h2><p>2000년부터 캄팔라에서 한인 가정과 선교사님, 이 땅의 이웃이 함께 예배합니다.</p><a class="hero-btn" href="about.html">교회 소개 보기</a></div></div><div class="slide" data-slide aria-roledescription="slide" aria-label="2 / 3" aria-hidden=true>
+<img src="assets/photos/140187288995_09.jpg" alt="" data-photo class="hero-img" loading=lazy decoding="async">
+<div class="wrap"><span class="since">Since 2000 · Kampala, Uganda</span><h2 class="hero-title">빅토리아 호수 너머<br>섬마을로 갑니다</h2><p>부칼리 섬과 부카야 섬에 진료소를 세우고 의료 선교를 이어 왔습니다.</p><a class="hero-btn" href="mission.html" tabindex=-1>선교 사역 보기</a></div></div><div class="slide" data-slide aria-roledescription="slide" aria-label="3 / 3" aria-hidden=true>
+<img src="assets/photos/221115946686_01.jpg" alt="" data-photo class="hero-img" loading=lazy decoding="async">
+<div class="wrap"><span class="since">Since 2000 · Kampala, Uganda</span><h2 class="hero-title">사랑과 기쁨을 주는<br>행복한 교회</h2><p>해마다 우간다의 한인 선교사님들을 초청해 함께 예배하고 교제합니다.</p><a class="hero-btn" href="news.html" tabindex=-1>교회 소식 보기</a></div></div>
+<div class="hero-ctrl wrap"><div class="dots"><button type="button" data-go="0" aria-label="1번째 화면" aria-current=true></button><button type="button" data-go="1" aria-label="2번째 화면"></button><button type="button" data-go="2" aria-label="3번째 화면"></button></div><button type="button" class="pause" aria-label="자동 넘김 멈추기">멈춤</button></div>
 </section>
-<section class="times" aria-labelledby="t-h"><div class="wrap">
-<div><h2 id="t-h">예배 시간</h2><p>처음 오셔도 편하게 오세요.</p></div>
+<section class="times" aria-labelledby="t-h"><div class="wrap"><div class="times-card">
+<div><h2 id="t-h">예배 시간</h2><p>처음 오셔도 편하게 오세요.<br><a href="worship.html">예배 안내 자세히</a></p></div>
 <dl class="time-list"><div><dt>주일예배</dt><dd>주일 오전 11시</dd></div><div><dt>삼일 밤 예배</dt><dd>수요일 오후 8시 30분</dd></div><div><dt>구역예배</dt><dd>금요일, 구역마다 자유롭게</dd></div><div><dt>유·초등부 예배</dt><dd>주일 오후 1시</dd></div><div><dt>중·고등부 모임</dt><dd>주일 오후 1시</dd></div><div><dt>청년부</dt><dd>주일 오후 1시 · 토요 성경모임</dd></div><div><dt>찬양팀</dt><dd>토요일 오후 1시</dd></div><div><dt>한글학교</dt><dd>토요일 오전 9시</dd></div></dl>
-</div></section>
+</div></div></section>
+<nav class="quick wrap" aria-label="바로가기"><a href="about.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4M10 4h4M5 11l7-5 7 5M6 10v11h12V10M10 21v-5h4v5"/></svg><span>교회 소개</span></a><a href="about.html#greeting"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>담임목사 인사</span></a><a href="worship.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>예배 안내</span></a><a href="worship.html#annual"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>연간 일정</span></a><a href="mission.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg><span>선교 사역</span></a><a href="news.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>교회 소식</span></a><a href="gallery.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg><span>사진첩</span></a><a href="life.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><span>우간다 생활정보</span></a><a href="visit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg><span>오시는 길</span></a></nav>
+<section class="section tint boards-wrap"><div class="wrap boards"><section class="board"><h3><a href="news.html">교회 소식<span class="plus" aria-hidden="true">+</span><span class="sr">더 보기</span></a></h3><ul><li><a href="posts/221314693609.html"><span>청년부 사진</span><time>2018.07.08</time></a></li><li><a href="posts/221314685660.html"><span>제 1회 찬양집회</span><time>2018.07.08</time></a></li><li><a href="posts/221314685371.html"><span>자녀 대학교 진학 세미나</span><time>2018.07.08</time></a></li><li><a href="posts/221314684689.html"><span>2018년 부활주일</span><time>2018.07.08</time></a></li><li><a href="posts/221214294504.html"><span>푸른초장 브라스 밴드 방문</span><time>2018.02.22</time></a></li></ul></section><section class="board"><h3><a href="mission.html">선교 소식<span class="plus" aria-hidden="true">+</span><span class="sr">더 보기</span></a></h3><ul><li><a href="posts/221314692647.html"><span>정수기 보급</span><time>2018.07.08</time></a></li><li><a href="posts/221314690536.html"><span>나카우카(Nakawuka) 지역교회의 의료선교 사역</span><time>2018.07.08</time></a></li><li><a href="posts/221314689837.html"><span>자나(Zana) 지역의 남수단민들을 위한 의료사역</span><time>2018.07.08</time></a></li><li><a href="posts/221314689126.html"><span>브웨렝가(Bwerenga) 어촌마을 의료사역</span><time>2018.07.08</time></a></li><li><a href="posts/221214328446.html"><span>부카야(Bukwaya) 섬 선교</span><time>2018.02.22</time></a></li></ul></section><section class="board"><h3><a href="life.html#living">우간다 생활<span class="plus" aria-hidden="true">+</span><span class="sr">더 보기</span></a></h3><ul><li><a href="posts/140187528120.html"><span>퀸 엘리자베스 파크(사파리)</span><time>2013.04.19</time></a></li><li><a href="posts/140187289069.html"><span>우간다 국제(international)학교 안내</span><time>2013.04.16</time></a></li><li><a href="posts/140187289066.html"><span>우간다 한글학교 소개</span><time>2013.04.16</time></a></li><li><a href="posts/140187289016.html"><span>우간다 대사관 안내</span><time>2013.04.16</time></a></li><li><a href="posts/140187083732.html"><span>우간다_ 생활용품구입</span><time>2013.04.12</time></a></li></ul></section><section class="board"><h3><a href="life.html#mission-trip">단기선교 안내<span class="plus" aria-hidden="true">+</span><span class="sr">더 보기</span></a></h3><ul><li><a href="posts/140187726533.html"><span>우간다 단기선교 차량렌트</span><time>2013.04.22</time></a></li><li><a href="posts/140187725977.html"><span>우간다 단기선교시 예방접종</span><time>2013.04.22</time></a></li><li><a href="posts/140187289054.html"><span>우간다 단기선교시 주요사역</span><time>2013.04.16</time></a></li><li><a href="posts/140187289047.html"><span>우간다 단기선교_항공편 및 비자준비</span><time>2013.04.16</time></a></li></ul></section></div></section>
 <section class="section"><div class="wrap greet">
 <figure><img src="assets/photos/140186807194_01.jpg" alt="오성욱 담임목사" data-photo loading=lazy decoding="async"></figure>
-<div><blockquote>“땅 끝에서 주님의 이름으로 문안드립니다. 우간다 한인교회가 이곳 한인 사회와 현지인들에게 참된 하나님의 사랑과 기쁨이 되기를 소망합니다.”</blockquote>
+<div><span class="qmark" aria-hidden="true">“</span><blockquote>땅 끝에서 주님의 이름으로 문안드립니다. 우간다 한인교회가 이곳 한인 사회와 현지인들에게 참된 하나님의 사랑과 기쁨이 되기를 소망합니다.</blockquote>
 <p class="sign">담임목사 오성욱 · <a href="about.html#greeting">인사말 전문 읽기</a></p></div>
 </div></section>
 <section class="section tint"><div class="wrap">
 <div class="section-head"><div><h2>선교 사역</h2><p>교회 밖으로 나가 물과 약과 말씀을 나눕니다.</p></div><a class="more" href="mission.html">사역 전체 보기</a></div>
-<div class="mission-grid"><a class="mission" href="mission.html#medical"><img src="assets/photos/221314690536_01.jpg" alt="의료 선교" data-photo loading=lazy decoding="async"><h3>의료 선교</h3><p>빅토리아 호수의 섬마을과 지역 교회를 찾아가 진료하고 약을 나눕니다. 2009년 부칼리 섬에 진료소를 세웠습니다.</p></a><a class="mission" href="mission.html#water"><img src="assets/photos/220681500150_01.jpg" alt="물 사역" data-photo loading=lazy decoding="async"><h3>물 사역</h3><p>장애인 가정, 국립병원 무료 병동, 호숫가 마을에 정수기를 보급하고 물이 먼 마을에 우물을 팝니다.</p></a><a class="mission" href="mission.html#island"><img src="assets/photos/140187288995_01.jpg" alt="섬 선교" data-photo loading=lazy decoding="async"><h3>섬 선교</h3><p>부칼리 섬과 부카야 섬에 진료소·교회·공동 화장실을 세우고 정기적으로 방문합니다.</p></a><a class="mission" href="mission.html#share"><img src="assets/photos/221164798546_01.jpg" alt="이웃 나눔" data-photo loading=lazy decoding="async"><h3>이웃 나눔</h3><p>성탄 선물 나눔, 어르신 신발 선물, 바자회 수익금 전달로 이웃과 선교사님을 돕습니다.</p></a></div>
+<div class="mission-grid"><a class="mission" href="mission.html#medical"><img src="assets/photos/221314690536_01.jpg" alt="의료 선교" data-photo loading=lazy decoding="async"><h3>의료 선교</h3><p>빅토리아 호수의 섬마을과 지역 교회를 찾아가 진료하고 약을 나눕니다. 2009년 부칼리 섬에 진료소를 세웠습니다.</p></a><a class="mission" href="mission.html#water"><img src="assets/photos/220681500150_01.jpg" alt="물 사역" data-photo loading=lazy decoding="async"><h3>물 사역</h3><p>장애인 가정, 국립병원 무료 병동, 호숫가 마을에 정수기를 보급하고 물이 먼 마을에 우물을 팝니다.</p></a><a class="mission" href="mission.html#island"><img src="assets/photos/221214328446_01.jpg" alt="섬 선교" data-photo loading=lazy decoding="async"><h3>섬 선교</h3><p>부칼리 섬과 부카야 섬에 진료소·교회·공동 화장실을 세우고 정기적으로 방문합니다.</p></a><a class="mission" href="mission.html#share"><img src="assets/photos/221164798546_01.jpg" alt="이웃 나눔" data-photo loading=lazy decoding="async"><h3>이웃 나눔</h3><p>성탄 선물 나눔, 어르신 신발 선물, 바자회 수익금 전달로 이웃과 선교사님을 돕습니다.</p></a></div>
 </div></section>
 <section class="section"><div class="wrap">
-<div class="section-head"><div><h2>교회 소식</h2></div><a class="more" href="news.html">소식 전체 보기</a></div>
-<ul class="post-list">
-<li><a href="posts/221314693609.html"><time datetime="2018-07-08">2018.07.08</time><span><span class="t">청년부 사진</span><br><span class="c">교회 행사 · 사진 1장</span></span><img src="assets/photos/221314693609_01.jpg" alt="" data-photo loading=lazy decoding="async"></a></li>
-<li><a href="posts/221314692647.html"><time datetime="2018-07-08">2018.07.08</time><span><span class="t">정수기 보급</span><br><span class="c">선교 사역 · 사진 14장</span></span><img src="assets/photos/221314692647_01.jpg" alt="" data-photo loading=lazy decoding="async"></a></li>
-<li><a href="posts/221314690536.html"><time datetime="2018-07-08">2018.07.08</time><span><span class="t">나카우카(Nakawuka) 지역교회의 의료선교 사역</span><br><span class="c">선교 사역 · 사진 16장</span></span><img src="assets/photos/221314690536_01.jpg" alt="" data-photo loading=lazy decoding="async"></a></li>
-<li><a href="posts/221314689837.html"><time datetime="2018-07-08">2018.07.08</time><span><span class="t">자나(Zana) 지역의 남수단민들을 위한 의료사역</span><br><span class="c">선교 사역 · 사진 15장</span></span><img src="assets/photos/221314689837_01.jpg" alt="" data-photo loading=lazy decoding="async"></a></li>
-<li><a href="posts/221314689126.html"><time datetime="2018-07-08">2018.07.08</time><span><span class="t">브웨렝가(Bwerenga) 어촌마을 의료사역</span><br><span class="c">선교 사역 · 사진 11장</span></span><img src="assets/photos/221314689126_01.jpg" alt="" data-photo loading=lazy decoding="async"></a></li>
-<li><a href="posts/221314685660.html"><time datetime="2018-07-08">2018.07.08</time><span><span class="t">제 1회 찬양집회</span><br><span class="c">교회 행사 · 사진 3장</span></span><img src="assets/photos/221314685660_01.jpg" alt="" data-photo loading=lazy decoding="async"></a></li>
-</ul>
+<div class="section-head"><div><h2>사진첩</h2></div><a class="more" href="gallery.html">사진첩 전체 보기</a></div>
+<div class="albums"><a class="album" href="posts/221314684689.html"><img src="assets/photos/221314684689_01.jpg" alt="" data-photo loading=lazy decoding="async"><span>2018년 부활주일</span></a><a class="album" href="posts/221214294504.html"><img src="assets/photos/221214294504_01.jpg" alt="" data-photo loading=lazy decoding="async"><span>푸른초장 브라스 밴드 방문</span></a><a class="album" href="posts/221191164994.html"><img src="assets/photos/221191164994_01.jpg" alt="" data-photo loading=lazy decoding="async"><span>2018년도 첫째주일 세족식</span></a><a class="album" href="posts/221164798546.html"><img src="assets/photos/221164798546_01.jpg" alt="" data-photo loading=lazy decoding="async"><span>여전도회 주관 크리스마스 1차 나눔행사</span></a><a class="album" href="posts/221149157584.html"><img src="assets/photos/221149157584_01.jpg" alt="" data-photo loading=lazy decoding="async"><span>여전도회 주관 사랑나눔 바자회</span></a><a class="album" href="posts/221133774346.html"><img src="assets/photos/221133774346_01.jpg" alt="" data-photo loading=lazy decoding="async"><span>추수감사예배 드림그리고 성찬식</span></a><a class="album" href="posts/221117207263.html"><img src="assets/photos/221117207263_01.jpg" alt="" data-photo loading=lazy decoding="async"><span>한인 선교사 초청야외예배 마지막 이야기</span></a><a class="album" href="posts/221117199670.html"><img src="assets/photos/221117199670_01.jpg" alt="" data-photo loading=lazy decoding="async"><span>한인 선교사 초청야외예배 네번째 이야기</span></a></div>
 </div></section>
 </main>
-<footer class="site-foot"><div class="wrap">
-<div><strong>우간다 한인교회</strong>
-<p>캄팔라 루바가(Lubaga) 지역 · P.O.Box 27092, Kampala, Uganda</p>
-<p>전화 <a href="tel:+256772303437">+256-772-303437</a> · 담임 오성욱 목사</p></div>
-<div><p>주일예배 오전 11시</p><p>수요 삼일예배 오후 8시 30분</p></div>
-<div><p><a href="https://blog.naver.com/ugandakc">네이버 블로그</a></p><p>이전 블로그 글(2013–2018)을 옮겨 왔습니다.</p></div>
-</div></footer>
+<nav class="related" aria-label="관련 사이트"><div class="wrap">
+<a href="https://blog.naver.com/ugandakc">우간다 한인교회 네이버 블로그</a><a href="posts/140187289016.html">주우간다 대한민국 대사관 안내</a><a href="posts/140187289066.html">우간다 한글학교</a><a href="posts/140187289069.html">국제학교 안내</a><a href="life.html#mission-trip">단기선교 준비</a>
+</div></nav>
+<footer class="site-foot">
+<div class="wrap foot-main">
+<div><strong>우간다 한인교회</strong><p>캄팔라 루보와(Lubowa) 지역 · P.O.Box 27092, Kampala, Uganda</p><p>대표전화 <a href="tel:+256772303437">+256-772-303437</a> · 담임목사 오성욱 목사</p></div>
+<div class="foot-links"><a href="worship.html">예배 안내</a><a href="visit.html">오시는 길</a><a href="gallery.html">사진첩</a></div>
+</div>
+<div class="foot-bottom"><div class="wrap"><span>© Uganda Korean Church</span><span>2013–2018 네이버 블로그 글을 옮겨 왔습니다.</span></div></div>
+</footer>
 <script src="assets/js/site.js"></script>
 </body>
 </html>
