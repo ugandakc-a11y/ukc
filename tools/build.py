@@ -135,7 +135,8 @@ def page(title, body, current="", depth=0, desc=""):
 <meta property="og:title" content="{esc(full)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:image" content="https://ugandakc.all.ug/{PHOTO}church_exterior.jpg">
-<link rel="icon" href="{up}assets/favicon.svg">
+<link rel="icon" type="image/png" href="{up}assets/favicon.png">
+<link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -146,7 +147,7 @@ def page(title, body, current="", depth=0, desc=""):
 <a class="skip" href="#main">본문 바로가기</a>
 <div class="util"><div class="wrap"><span>주일예배 오전 11시 · 우간다 캄팔라 루보와</span><span><a href="tel:{CHURCH['phone'].replace('-', '')}">{CHURCH['phone']}</a><a href="{BLOG}">네이버 블로그</a></span></div></div>
 <header class="site-head"><div class="wrap">
-<a class="brand" href="{up}index.html">{MARK}<span class="brand-name">{CHURCH['name']}<small>{CHURCH['en']} · Kampala</small></span></a>
+<a class="brand" href="{up}index.html"><img class="brand-logo" src="{up}assets/logo.png" alt="UKC 우간다 한인교회 로고" width="46" height="46"><span class="brand-name">{CHURCH['name']}<small>{CHURCH['en']} · Kampala</small></span></a>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">메뉴</button>
 <nav class="nav" id="nav" aria-label="주 메뉴">{nav}</nav>
 </div></header>
