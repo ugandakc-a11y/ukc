@@ -29,7 +29,6 @@ CHURCH = {
 
 WORSHIP = [  # 2018년도 예배안내 글 기준
     ("주일예배", "주일 오전 11시"),
-    ("삼일 밤 예배", "수요일 오후 8시 30분"),
     ("구역예배", "금요일, 구역마다 자유롭게"),
     ("유·초등부 예배", "주일 오후 1시"),
     ("중·고등부 모임", "주일 오후 1시"),
@@ -145,7 +144,7 @@ def page(title, body, current="", depth=0, desc=""):
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
-<div class="util"><div class="wrap"><span>주일예배 오전 11시 · 수요 삼일예배 오후 8시 30분</span><span><a href="tel:{CHURCH['phone'].replace('-', '')}">{CHURCH['phone']}</a><a href="{BLOG}">네이버 블로그</a></span></div></div>
+<div class="util"><div class="wrap"><span>주일예배 오전 11시 · 우간다 캄팔라 루보와</span><span><a href="tel:{CHURCH['phone'].replace('-', '')}">{CHURCH['phone']}</a><a href="{BLOG}">네이버 블로그</a></span></div></div>
 <header class="site-head"><div class="wrap">
 <a class="brand" href="{up}index.html">{MARK}<span class="brand-name">{CHURCH['name']}<small>{CHURCH['en']} · Kampala</small></span></a>
 <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">메뉴</button>
@@ -271,7 +270,7 @@ def build_posts():
 <div class="body">
 {chr(10).join(body)}
 </div>
-<p class="source">네이버 블로그에서 옮겨 온 글입니다. <a href="{p['url']}">원문 보기</a></p>
+{'' if p.get('source') == 'drive' else f'<p class="source">네이버 블로그에서 옮겨 온 글입니다. <a href="{p["url"]}">원문 보기</a></p>'}
 {nav}
 </article>"""
         write(f"posts/{p['logNo']}.html", page(p["title"].strip(), html_, section[0], depth=1,
