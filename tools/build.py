@@ -133,6 +133,9 @@ POPUP = r'''
 #xmas :focus-visible{outline:2px solid #E6CB8E;outline-offset:3px}
 @media (max-width:440px){#xmas .xen{font-size:2.15rem}}
 @media (max-width:380px){#xmas .xi{padding:22px 16px 18px}#xmas .xen{font-size:1.95rem}#xmas .xa a,#xmas .xa button{padding:10px 15px}}
+@media (max-height:780px){#xmas .xi{padding:16px 22px 14px}#xmas .xart{width:150px}#xmas .xen{font-size:2.1rem;margin-top:2px}#xmas .xv{margin-top:8px;line-height:1.6}#xmas .xd{margin:12px 10px 10px}#xmas .xdate{margin-top:4px;font-size:1.3rem}#xmas .xp{margin-top:6px}#xmas .xa{margin-top:14px}#xmas .xskip{margin-top:8px}#xmas .xx{top:18px;right:18px}}
+@media (max-height:620px){#xmas .xv{display:none}}
+#xmas{overflow:auto}
 @media (prefers-reduced-motion:reduce){#xmas .xc,#xmas .xstar{animation:none}}
 </style>
 <div class="xc" tabindex="-1" autofocus><canvas aria-hidden="true"></canvas>
