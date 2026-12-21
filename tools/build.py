@@ -91,6 +91,100 @@ MISSIONS = [
 ]
 
 
+POPUP = r'''
+<dialog id="xmas" aria-labelledby="xmas-title">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&display=swap">
+<style>
+#xmas{border:0;padding:0;background:transparent;width:min(92vw,400px);max-width:400px;max-height:94vh;overflow:visible;color:#F4ECDB}
+#xmas::backdrop{background:rgba(6,18,14,.72);backdrop-filter:blur(4px)}
+#xmas .xc{position:relative;padding:14px;border-radius:4px;background:
+ radial-gradient(120% 70% at 50% 0%,#1C4A3B 0%,#10352B 45%,#0A261E 100%);
+ box-shadow:0 2px 0 rgba(255,255,255,.04) inset,0 40px 90px rgba(0,0,0,.55);overflow:hidden;
+ animation:xin .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes xin{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+#xmas .xf{position:relative;border:1px solid rgba(201,164,92,.75);padding:6px}
+#xmas .xi{position:relative;border:1px solid rgba(201,164,92,.35);padding:26px 26px 22px;text-align:center}
+#xmas canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#xmas .xart{display:block;margin:0 auto;width:210px;height:auto;overflow:visible}
+#xmas .xstar{transform-origin:105px 34px;animation:tw 4.5s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.85}50%{opacity:1}}
+#xmas .xen{margin:6px 0 0;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;font-size:2.7rem;line-height:1.05;letter-spacing:.01em;
+ background:linear-gradient(100deg,#B8893B 0%,#F1DDA6 38%,#C9A45C 60%,#EBD39A 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#xmas h2{margin:8px 0 0;font-family:"Noto Serif KR",serif;font-weight:500;font-size:1.06rem;letter-spacing:.12em;color:#F4ECDB}
+#xmas .xv{margin:14px auto 0;max-width:290px;font-family:"Noto Serif KR",serif;font-size:.8rem;line-height:1.75;color:rgba(244,236,219,.66)}
+#xmas .xv cite{display:block;margin-top:2px;font-style:normal;font-size:.72rem;letter-spacing:.08em;color:rgba(201,164,92,.85)}
+#xmas .xd{display:flex;align-items:center;gap:12px;margin:20px 10px 18px;color:#C9A45C;font-size:.7rem}
+#xmas .xd:before,#xmas .xd:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(201,164,92,.8),transparent)}
+#xmas .xl{font-size:.78rem;font-weight:600;letter-spacing:.3em;text-indent:.3em;color:#C9A45C}
+#xmas .xdate{margin-top:8px;font-family:"Noto Serif KR",serif;font-weight:600;font-size:1.5rem;color:#FBF6EA}
+#xmas .xtime{margin-top:2px;font-family:"Noto Serif KR",serif;font-size:1.15rem;color:#E6CB8E}
+#xmas .xp{margin:10px 0 0;font-size:.86rem;line-height:1.6;color:rgba(244,236,219,.72)}
+#xmas .xa{display:flex;gap:10px;justify-content:center;margin-top:22px}
+#xmas .xa a,#xmas .xa button{font:inherit;font-size:.92rem;font-weight:600;padding:11px 20px;border-radius:2px;cursor:pointer;text-decoration:none}
+#xmas .xgo{background:linear-gradient(180deg,#E3C688,#C29A50);color:#10261E;border:0}
+#xmas .xgo:hover{filter:brightness(1.07)}
+#xmas .xno{background:transparent;color:#F4ECDB;border:1px solid rgba(244,236,219,.4)}
+#xmas .xno:hover{border-color:#F4ECDB}
+#xmas .xskip{margin-top:14px;background:none;border:0;font:inherit;font-size:.78rem;color:rgba(244,236,219,.55);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#xmas .xskip:hover{color:#F4ECDB}
+#xmas .xx{position:absolute;top:22px;right:22px;width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:rgba(244,236,219,.7);font-size:22px;line-height:1;cursor:pointer;z-index:2}
+#xmas .xx:hover{color:#fff;background:rgba(255,255,255,.08)}
+#xmas .xc:focus{outline:none}
+#xmas :focus-visible{outline:2px solid #E6CB8E;outline-offset:3px}
+@media (max-width:440px){#xmas .xen{font-size:2.15rem}}
+@media (max-width:380px){#xmas .xi{padding:22px 16px 18px}#xmas .xen{font-size:1.95rem}#xmas .xa a,#xmas .xa button{padding:10px 15px}}
+@media (prefers-reduced-motion:reduce){#xmas .xc,#xmas .xstar{animation:none}}
+</style>
+<div class="xc" tabindex="-1" autofocus><canvas aria-hidden="true"></canvas>
+<button class="xx" type="button" data-x aria-label="닫기">&times;</button>
+<div class="xf"><div class="xi">
+<svg class="xart" viewBox="0 0 210 92" aria-hidden="true">
+<defs><radialGradient id="xg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F6E2AE" stop-opacity=".55"/><stop offset="1" stop-color="#F6E2AE" stop-opacity="0"/></radialGradient>
+<linearGradient id="xgold" x1="0" x2="1"><stop offset="0" stop-color="#B8893B"/><stop offset=".5" stop-color="#F1DDA6"/><stop offset="1" stop-color="#C29A50"/></linearGradient></defs>
+<g class="xstar"><circle cx="105" cy="34" r="30" fill="url(#xg)"/>
+<path d="M105 4v60M75 34h60M86 15l38 38M124 15l-38 38" stroke="#E9D19A" stroke-width=".6" opacity=".55"/>
+<path d="M105 14l3.2 16.8L125 34l-16.8 3.2L105 54l-3.2-16.8L85 34l16.8-3.2Z" fill="url(#xgold)"/></g>
+<path d="M2 86c30-10 52-12 74-6 12 3 22 3 29 0 20-8 52-10 103 6" fill="none" stroke="url(#xgold)" stroke-width="1"/>
+<g fill="none" stroke="url(#xgold)" stroke-width="1" stroke-linejoin="round"><path d="M90 82V70l15-11 15 11v12"/><path d="M99 82v-7h12v7"/></g>
+<g fill="url(#xgold)"><circle cx="40" cy="70" r="1"/><circle cx="168" cy="64" r="1.2"/><circle cx="26" cy="52" r=".8"/><circle cx="186" cy="46" r=".8"/><circle cx="150" cy="22" r=".9"/><circle cx="58" cy="18" r=".9"/></g>
+</svg>
+<p class="xen" lang="en">Merry Christmas</p>
+<h2 id="xmas-title">기쁜 성탄을 축하합니다</h2>
+<p class="xv">지극히 높은 곳에서는 하나님께 영광이요<br>땅에서는 하나님이 기뻐하신 사람들 중에 평화로다<cite>누가복음 2:14</cite></p>
+<div class="xd" aria-hidden="true">✦</div>
+<div class="xl">성탄절 예배</div>
+<div class="xdate">12월 25일 금요일</div>
+<div class="xtime">오전 11시</div>
+<p class="xp">우간다 한인교회 · 캄팔라 루보와<br>가족과 이웃을 초대해 함께 오세요</p>
+<div class="xa"><a class="xgo" href="visit.html">오시는 길</a><button class="xno" type="button" data-x>닫기</button></div>
+<button class="xskip" type="button" data-skip>오늘 하루 보지 않기</button>
+</div></div></div>
+</dialog>
+<script>
+(function(){
+ if(new Date()>=new Date('2026-12-25T21:00:00Z'))return; /* 캄팔라 시간 12월 26일 0시에 자동 종료 */
+ var K='ukc-xmas-skip',today=new Date().toISOString().slice(0,10);
+ try{if(localStorage.getItem(K)===today)return}catch(e){}
+ var d=document.getElementById('xmas');if(!d||typeof d.showModal!=='function')return;
+ var raf,run=false;
+ function close(){run=false;cancelAnimationFrame(raf);d.close()}
+ d.querySelectorAll('[data-x]').forEach(function(b){b.addEventListener('click',close)});
+ d.querySelector('[data-skip]').addEventListener('click',function(){try{localStorage.setItem(K,today)}catch(e){}close()});
+ d.addEventListener('click',function(e){if(e.target===d)close()});
+ d.addEventListener('cancel',function(){run=false});
+ d.showModal();
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var c=d.querySelector('canvas'),x=c.getContext('2d'),w,h,r=window.devicePixelRatio||1,f=[];
+ function size(){w=c.offsetWidth;h=c.offsetHeight;c.width=w*r;c.height=h*r;x.setTransform(r,0,0,r,0,0)}
+ size();for(var i=0;i<38;i++)f.push({x:Math.random()*w,y:Math.random()*h,s:.6+Math.random()*1.6,v:.15+Math.random()*.35,p:Math.random()*6});
+ run=true;(function tick(){if(!run)return;x.clearRect(0,0,w,h);
+  for(var i=0;i<f.length;i++){var o=f[i];o.y+=o.v;o.p+=.01;o.x+=Math.sin(o.p)*.15;if(o.y>h+4){o.y=-4;o.x=Math.random()*w}
+   x.globalAlpha=.25+o.s*.2;x.fillStyle='#F6EEDC';x.beginPath();x.arc(o.x,o.y,o.s,0,6.283);x.fill()}
+  raf=requestAnimationFrame(tick)})();
+})();
+</script>
+'''
+
 # 옛 글 위에 붙이는 최신 정보 (글 번호 -> HTML)
 POST_UPDATES = {
  "140187726533": """<section class="update">
@@ -346,6 +440,7 @@ def build_home():
     gal = [p for p in POSTS if p["cat"] == "12" and len(p["images"]) >= 5][:8]
     gallery = "".join(f'<a class="album" href="{post_url(p)}">{img(p["images"][0], "")}<span>{esc(p["title"].strip())}</span></a>' for p in gal)
     body = f"""<h1 class="sr">{CHURCH['name']}</h1>
+{POPUP}
 <section class="hero" aria-roledescription="carousel" aria-label="교회 소개 화면">
 {slides}
 <div class="hero-ctrl wrap"><div class="dots">{dots}</div><button type="button" class="pause" aria-label="자동 넘김 멈추기">멈춤</button></div>
