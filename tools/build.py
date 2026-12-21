@@ -589,7 +589,7 @@ def build_life():
         secs.append(f'<section class="two" id="{k}"><h2>{t}</h2><dl class="guide">{dl}</dl></section>')
     src = "".join(f'<li><a href="{u}">{n}</a></li>' for n, u in LIFE_SOURCES)
     old = [p for p in POSTS if p["cat"] in ("16", "17", "18", "19") and p["logNo"] not in EMPTY]
-    body = f"""<div class="page-head"><div class="wrap"><h1 class="page-title">우간다 생활정보</h1><p>{LIFE_UPDATED} 기준으로 공식 자료를 확인해 정리했습니다.</p></div></div>
+    body = f"""<div class="page-head"><div class="wrap"><h1 class="page-title">우간다 생활정보</h1></div></div>
 <div class="wrap">
 <nav class="toc" aria-label="생활정보 목차">{toc}<a href="#archive">생활·단기선교 글</a></nav>
 <p class="note">비자, 여행경보, 요금처럼 자주 바뀌는 내용이 많습니다. 출발 전에 아래 출처의 공식 안내를 꼭 다시 확인하세요.</p>
