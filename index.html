@@ -26,10 +26,52 @@
 </div></header>
 <main id="main">
 <h1 class="sr">우간다 한인교회</h1>
-<dialog id="christmas-popup" aria-labelledby="christmas-popup-title" style="border:0;border-radius:18px;padding:0;max-width:min(92vw,420px);width:420px;box-shadow:0 24px 70px rgba(0,0,0,.35);overflow:hidden">
-<style>#christmas-popup::backdrop{background:rgba(10,25,20,.62)}</style>
-<div style="background:#173f35;color:#fff;padding:28px 28px 20px;text-align:center"><div style="font-size:.85rem;letter-spacing:.18em;opacity:.85">CHRISTMAS SERVICE</div><h2 id="christmas-popup-title" style="margin:8px 0 0;font-size:1.7rem;line-height:1.25">성탄절 예배 안내</h2></div>
-<div style="padding:24px 28px 28px;text-align:center;color:#222"><p style="margin:0;font-size:1.2rem;font-weight:800">2026년 12월 25일 금요일<br>오전 11시</p><p style="margin:14px 0 22px;color:#555">우간다 한인교회 · 캄팔라 루보와</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a href="visit.html" style="background:#173f35;color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:999px">오시는 길 보기</a><button type="button" id="christmas-popup-close" style="background:#fff;color:#173f35;border:1px solid #173f35;font:inherit;font-weight:700;padding:11px 18px;border-radius:999px;cursor:pointer">닫기</button></div></div>
+<dialog id="christmas-popup" aria-labelledby="christmas-popup-title">
+<style>
+#christmas-popup{border:0;padding:0;width:min(92vw,440px);max-width:440px;border-radius:6px;background:#fdfaf2;color:#22312b;box-shadow:0 30px 90px rgba(5,20,15,.45);overflow:hidden}
+#christmas-popup::backdrop{background:rgba(8,24,19,.68);backdrop-filter:blur(3px)}
+#christmas-popup .card{position:relative;margin:12px;border:1px solid #c6a15b;outline:1px solid rgba(198,161,91,.45);outline-offset:5px;padding:34px 30px 30px;text-align:center;background:radial-gradient(circle at 15% 10%,rgba(198,161,91,.14),transparent 28%),radial-gradient(circle at 85% 90%,rgba(23,63,53,.10),transparent 30%),#fdfaf2;overflow:hidden}
+#christmas-popup .snow{position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(circle,#d8bd82 1.2px,transparent 1.3px),radial-gradient(circle,#b9c9bf 1px,transparent 1.1px);background-size:72px 72px,110px 110px;background-position:8px 12px,38px 50px}
+#christmas-popup .eyebrow{position:relative;font-size:.72rem;font-weight:700;letter-spacing:.42em;text-indent:.42em;color:#a67c37}
+#christmas-popup h2{position:relative;margin:14px 0 6px;font-family:"Noto Serif KR",serif;font-size:2.15rem;font-weight:600;letter-spacing:.04em;color:#173f35}
+#christmas-popup .greeting{position:relative;margin:0;font-family:"Noto Serif KR",serif;font-size:.98rem;color:#6b6a60}
+#christmas-popup .rule{position:relative;display:flex;align-items:center;gap:12px;margin:24px 28px;color:#c6a15b}
+#christmas-popup .rule:before,#christmas-popup .rule:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#c6a15b,transparent)}
+#christmas-popup .when{position:relative}
+#christmas-popup .date{font-family:"Noto Serif KR",serif;font-size:1.28rem;font-weight:600;color:#7d2e2e;letter-spacing:.02em}
+#christmas-popup .time{margin-top:6px;font-size:1.05rem;font-weight:800;letter-spacing:.08em;color:#173f35}
+#christmas-popup .where{margin:16px 0 0;color:#66685f;font-size:.94rem;line-height:1.6}
+#christmas-popup .actions{position:relative;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+#christmas-popup .primary{background:#173f35;color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:999px}
+#christmas-popup .close{background:transparent;color:#173f35;border:1px solid rgba(23,63,53,.55);font:inherit;font-weight:700;padding:11px 18px;border-radius:999px;cursor:pointer}
+#christmas-popup .primary:hover{background:#215447}
+#christmas-popup .close:hover{background:rgba(23,63,53,.07)}
+</style>
+<div class="card">
+<div class="snow" aria-hidden="true"></div>
+<svg width="190" height="74" viewBox="0 0 190 74" aria-hidden="true" style="position:relative;display:block;margin:0 auto 8px">
+<g fill="none" stroke="#285646" stroke-width="2" stroke-linecap="round">
+<path d="M95 42C70 22 42 12 12 16"/><path d="M95 42c25-20 53-30 83-26"/>
+<path d="M78 30l-4-13M78 30L64 24M62 22l-2-13M62 22L47 18M45 17l1-12M45 17L30 15"/>
+<path d="M112 30l4-13M112 30l14-6M128 22l2-13M128 22l15-4M145 17l-1-12M145 17l15-2"/>
+<path d="M82 36l-13 3M66 27l-13 1M108 36l13 3M124 27l13 1"/>
+</g>
+<g fill="#8c3434"><circle cx="72" cy="34" r="5"/><circle cx="84" cy="42" r="4"/><circle cx="118" cy="34" r="5"/><circle cx="106" cy="42" r="4"/><circle cx="38" cy="20" r="4"/><circle cx="152" cy="20" r="4"/></g>
+<path d="M95 6l4.7 12.2L112 19.6l-9.5 8.4 2.8 12.5L95 33.6l-10.3 6.9 2.8-12.5L78 19.6l12.3-1.4Z" fill="#c6a15b"/>
+<path d="M95 44c-7 8-18 10-27 7 4 8 13 12 27 8 14 4 23 0 27-8-9 3-20 1-27-7Z" fill="#7d2e2e"/>
+<circle cx="95" cy="50" r="5" fill="#c6a15b"/>
+</svg>
+<div class="eyebrow">MERRY CHRISTMAS</div>
+<h2 id="christmas-popup-title">성탄절 예배</h2>
+<p class="greeting">하늘에는 영광, 땅에는 평화</p>
+<div class="rule" aria-hidden="true"><span>✦</span></div>
+<div class="when">
+<div class="date">2026년 12월 25일 금요일</div>
+<div class="time">오전 11시</div>
+<p class="where">우간다 한인교회<br>캄팔라 루보와</p>
+</div>
+<div class="actions"><a class="primary" href="visit.html">오시는 길 보기</a><button class="close" type="button" id="christmas-popup-close">닫기</button></div>
+</div>
 </dialog>
 <script>
 (function(){var expiry=new Date('2026-12-25T21:00:00Z');if(new Date()>=expiry)return;var d=document.getElementById('christmas-popup');if(!d||typeof d.showModal!=='function')return;d.showModal();document.getElementById('christmas-popup-close').addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()});})();
