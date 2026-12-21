@@ -302,12 +302,21 @@ def text_html(t, raw=False):
 # 하위 페이지 제목 칸 오른쪽 사진 (가장자리를 흐리게 처리)
 PAGE_PHOTO = {"about.html": "church_exterior.jpg", "worship.html": "20260101_newyear_04.jpg",
               "mission.html": "140187288995_09.jpg", "news.html": "easter2025_06.jpg",
-              "gallery.html": "xmas2025_01.jpg", "life.html": "140187528120_01.jpg",
+              "gallery.html": "xmas2025_01.jpg", "life.html": "life_savanna.jpg",
               "visit.html": "140186808744_02.jpg"}
+
+PAGE_VIDEO = {"life.html": "life_savanna.mp4"}  # 우간다 사바나 기린 영상 (5~10초)
+
+def PH_MEDIA(rel):
+    if rel in PAGE_VIDEO:
+        return (f'<video class="ph-img ph-vid" src="assets/photos/{PAGE_VIDEO[rel]}" poster="assets/photos/{PAGE_PHOTO[rel]}" muted loop playsinline preload="metadata"></video>'
+                '<script>(function(){var v=document.querySelector(".ph-vid");if(!v)return;var m=matchMedia("(prefers-reduced-motion: reduce)");'
+                'function s(){if(m.matches){v.pause()}else{var p=v.play();if(p&&p.catch)p.catch(function(){})}}s();m.addEventListener&&m.addEventListener("change",s)})();</script>')
+    return f'<span class="ph-img" style="background-image:url(assets/photos/{PAGE_PHOTO[rel]})"></span>'
 
 def write(rel, content):
     if rel in PAGE_PHOTO and '<div class="page-head">' in content:
-        content = content.replace('<div class="page-head">', f'<div class="page-head has-photo"><div class="ph-photo" aria-hidden="true"><span class="ph-amb" style="background-image:url(assets/photos/{PAGE_PHOTO[rel]})"></span><span class="ph-img" style="background-image:url(assets/photos/{PAGE_PHOTO[rel]})"></span></div>', 1)
+        content = content.replace('<div class="page-head">', f'<div class="page-head has-photo"><div class="ph-photo" aria-hidden="true"><span class="ph-amb" style="background-image:url(assets/photos/{PAGE_PHOTO[rel]})"></span>{PH_MEDIA(rel)}</div>', 1)
     path = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, "w", encoding="utf-8").write(content)
