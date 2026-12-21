@@ -55,7 +55,7 @@
 <script>
 (function(){
  if(new Date()>=new Date('2026-12-25T21:00:00Z'))return; /* 캄팔라 시간 12월 26일 0시에 자동 종료 */
- var K='ukc-xmas-skip',today=new Date().toISOString().slice(0,10);
+ var K='ukc-xmas-watercolor-skip',today=new Date().toISOString().slice(0,10);
  try{if(localStorage.getItem(K)===today)return}catch(e){}
  var d=document.getElementById('xmas');if(!d||typeof d.showModal!=='function')return;
  function close(){d.close()}
