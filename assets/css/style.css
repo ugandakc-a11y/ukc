@@ -289,3 +289,26 @@ h1,h2,h3{letter-spacing:-.025em}
 .update .table{font-size:15px;margin:6px 0 12px;background:#fff}
 .update .table td:first-child{white-space:normal}
 .update-src{font-size:13px;color:var(--muted)}
+
+/* 오시는 길 */
+.map-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.btn-map{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--forest);color:#fff;font-weight:600;text-decoration:none}
+.btn-map:hover{filter:brightness(1.12);color:#fff}
+.btn-map.ghost{background:transparent;color:var(--forest);border:1px solid var(--forest)}
+.btn-map.ghost:hover{background:rgba(35,65,47,.06);color:var(--forest)}
+.map-frame{position:relative;width:100%;aspect-ratio:16/9;min-height:320px;border-radius:14px;overflow:hidden;border:1px solid rgba(0,0,0,.08);background:#eee}
+.map-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sketch-wrap{margin:0 0 28px}
+.sketch{display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(0,0,0,.08)}
+.sketch .mk{font:600 17px var(--sans,system-ui);fill:#23412F}
+.sketch .mk-en{font:13px var(--sans,system-ui);fill:#6B6A60}
+.sketch .ch{font:700 22px var(--serif,serif);fill:#B23A2E}
+.sketch .rd{font:600 16px var(--sans,system-ui);fill:#8A5A12}
+.sketch .rd-name{font:700 17px var(--sans,system-ui);fill:#8A5A12;letter-spacing:.02em}
+.visit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px}
+.visit-grid h3{margin:0 0 12px}
+.steps{margin:0;padding-left:1.3em;line-height:1.75}
+.steps li{margin-bottom:8px}
+.visit-dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:0}
+.visit-dl dt{font-weight:600;color:var(--forest)}
+.visit-dl dd{margin:0}

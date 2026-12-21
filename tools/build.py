@@ -583,20 +583,82 @@ def build_life():
     write("life.html", page("우간다 생활정보", body, "life.html", desc="우간다 비자, 여행경보, 건강, 환율, 항공편, 국제학교 정보를 2026년 12월 기준으로 정리했습니다."))
 
 # ---------- 오시는 길 ----------
+# 오시는 길: 구글 지도 좌표 (Uganda Korean Church, place_id ChIJH76kUMeXfRcRvOSgfkcCI3E)
+CH_LAT, CH_LNG = 0.236991, 32.5661546
+PLACE_ID = "ChIJH76kUMeXfRcRvOSgfkcCI3E"
+MAP_VIEW = f"https://www.google.com/maps/search/?api=1&query=Uganda%20Korean%20Church&query_place_id={PLACE_ID}"
+MAP_DIR = f"https://www.google.com/maps/dir/?api=1&destination={CH_LAT}%2C{CH_LNG}&destination_place_id={PLACE_ID}"
+MAP_EMBED = f"https://maps.google.com/maps?q={CH_LAT},{CH_LNG}&z=16&hl=ko&output=embed"
+
+def sketch_map():
+    # 구글 지도에서 확인한 실제 좌표를 그대로 옮겨 그린 약도 (북쪽이 위)
+    def xy(lat, lng): return (round((lng - 32.548) * 40000, 1), round((0.2505 - lat) * 40000, 1))
+    road = [(0.2505, 32.5590), (0.2419364, 32.5562425), (0.2404037, 32.5561005), (0.2378928, 32.5549954), (0.2348055, 32.5531534), (0.2268565, 32.5495057)]
+    pts = " ".join(f"{x},{y}" for x, y in (xy(a, b) for a, b in road))
+    marks = [  # (위도, 경도, 이름, 영어, 글자 위치)
+        (0.2342714, 32.5641502, "우간다국제학교(ISU)", "International School of Uganda", "end"),
+        (0.2407061, 32.5632372, "퀄리티 슈퍼마켓 루보와", "Quality Supermarket", "end"),
+        (0.2440657, 32.5648480, "루보와 주택단지", "National Housing Lubowa Estate", "end"),
+        (0.2419364, 32.5562425, "스타벡스 주유소", "Stabex Lubowa", "start"),
+        (0.2348055, 32.5531534, "토탈 세구쿠 주유소", "TotalEnergies Seguku", "start"),
+    ]
+    m = []
+    for lat, lng, ko, en, anchor in marks:
+        x, y = xy(lat, lng); dx = -12 if anchor == "end" else 12
+        m.append(f'<circle cx="{x}" cy="{y}" r="6" fill="#fff" stroke="#23412F" stroke-width="2.5"/>'
+                 f'<text x="{x+dx}" y="{y-2}" text-anchor="{anchor}" class="mk">{ko}</text>'
+                 f'<text x="{x+dx}" y="{y+15}" text-anchor="{anchor}" class="mk-en">{en}</text>')
+    cx, cy = xy(CH_LAT, CH_LNG)
+    rx1, ry1 = xy(0.2505, 32.5590)
+    return f'''<svg class="sketch" viewBox="0 0 880 720" role="img" aria-labelledby="sk-t sk-d">
+<title id="sk-t">우간다 한인교회 약도</title>
+<desc id="sk-d">교회는 캄팔라–엔테베 도로에서 동쪽으로 약 1.2km 들어간 루보와에 있습니다. 우간다국제학교(ISU)에서 북동쪽으로 약 400m, 퀄리티 슈퍼마켓 루보와에서 남동쪽으로 약 500m 떨어져 있습니다.</desc>
+<rect width="880" height="720" fill="#F6F1E6"/>
+<g stroke="#E6DCC8" stroke-width="1">{"".join(f'<path d="M{i} 0V720"/>' for i in range(80, 880, 80))}{"".join(f'<path d="M0 {i}H880"/>' for i in range(80, 720, 80))}</g>
+<polyline points="{pts}" fill="none" stroke="#fff" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="{pts}" fill="none" stroke="#C98A2B" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="{rx1-14}" y="{ry1+40}" text-anchor="end" class="rd">↑ 캄팔라 시내 (약 9km)</text>
+<text x="40" y="690" class="rd">↓ 엔테베 공항 방향</text>
+<text transform="translate(222 462) rotate(-70)" class="rd-name">캄팔라–엔테베 도로 (Entebbe Road)</text>
+{"".join(m)}
+<circle cx="{cx}" cy="{cy}" r="34" fill="#23412F" opacity=".12"/>
+<path d="M{cx} {cy+4}c-14-16-20-24-20-34a20 20 0 0 1 40 0c0 10-6 18-20 34z" fill="#B23A2E" stroke="#fff" stroke-width="3"/>
+<circle cx="{cx}" cy="{cy-30}" r="7" fill="#fff"/>
+<text x="{cx-40}" y="{cy-10}" text-anchor="end" class="ch">우간다 한인교회</text>
+<text x="{cx-40}" y="{cy+10}" text-anchor="end" class="mk-en">Uganda Korean Church · 6HP8+QFR</text>
+<g transform="translate(820 70)"><path d="M0 -34L12 6L0 -2L-12 6Z" fill="#23412F"/><text y="26" text-anchor="middle" class="mk">N</text></g>
+<g transform="translate(620 680)"><path d="M0 0H180" stroke="#23412F" stroke-width="3"/><path d="M0 -7V7M90 -5V5M180 -7V7" stroke="#23412F" stroke-width="2"/><text x="90" y="-12" text-anchor="middle" class="mk-en">500m</text></g>
+</svg>'''
+
 def build_visit():
-    body = f"""<div class="page-head"><div class="wrap"><h1 class="page-title">오시는 길</h1><p>캄팔라 루보와(Lubowa) 지역에 있습니다.</p></div></div>
-<section class="section"><div class="wrap visit-card">
-<figure style="margin:0">{img("140186812083_01.jpg", "우간다 한인교회 약도")}</figure>
-<dl>
+    body = f"""<div class="page-head"><div class="wrap"><h1 class="page-title">오시는 길</h1><p>캄팔라 남쪽 루보와(Lubowa), 엔테베 도로에서 동쪽으로 조금 들어간 곳에 있습니다.</p></div></div>
+<section class="section"><div class="wrap">
+<div class="map-actions"><a class="btn-map" href="{MAP_DIR}" target="_blank" rel="noopener">구글 지도로 길찾기</a><a class="btn-map ghost" href="{MAP_VIEW}" target="_blank" rel="noopener">구글 지도에서 크게 보기</a></div>
+<div class="map-frame"><iframe title="구글 지도: 우간다 한인교회 위치" src="{MAP_EMBED}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+<p class="note">지도가 보이지 않으면 위의 '구글 지도로 길찾기'를 눌러 주세요. 휴대폰에서는 구글 지도 앱으로 바로 열립니다.</p>
+</div></section>
+<section class="section tint"><div class="wrap">
+<div class="section-head"><div><h2>약도</h2><p>주변의 큰 건물과 도로를 기준으로 그린 그림입니다.</p></div></div>
+<figure class="sketch-wrap">{sketch_map()}</figure>
+<div class="visit-grid">
+<div><h3>찾아오는 방법</h3><ol class="steps">
+<li>캄팔라 시내에서 엔테베 도로를 따라 남쪽으로 오다가 <b>루보와(Lubowa)</b>에서 동쪽(왼쪽)으로 들어옵니다. 엔테베 공항 쪽에서 오면 세구쿠(Seguku)를 지나 오른쪽으로 들어옵니다.</li>
+<li>교회는 엔테베 도로에서 동쪽으로 직선거리 약 1.2km입니다.</li>
+<li>가까운 기준 장소: <b>우간다국제학교(ISU)</b>에서 북동쪽으로 약 400m, <b>퀄리티 슈퍼마켓 루보와</b>에서 남동쪽으로 약 500m.</li>
+<li>골목길은 바뀌기 쉬우니 구글 지도 길찾기를 켜고 오시는 것이 가장 정확합니다.</li>
+</ol></div>
+<dl class="visit-dl">
 <dt>교회</dt><dd>{CHURCH['name']} ({CHURCH['en']})</dd>
-<dt>지역</dt><dd>{CHURCH['area']}</dd>
+<dt>위치</dt><dd>Lubowa, Kampala · 구글 플러스 코드 <b>6HP8+QFR Kampala</b></dd>
+<dt>좌표</dt><dd>{CH_LAT}, {CH_LNG}</dd>
+<dt>거리</dt><dd>캄팔라 시내(독립기념탑)에서 직선 약 9km · 엔테베 공항에서 직선 약 26km</dd>
 <dt>우편 주소</dt><dd>{CHURCH['pobox']}</dd>
 <dt>전화</dt><dd><a href="tel:{CHURCH['phone'].replace('-', '')}">{CHURCH['phone']}</a></dd>
-<dt>담임목사</dt><dd>{CHURCH['pastor']}</dd>
 <dt>주일예배</dt><dd>주일 오전 11시</dd>
 </dl>
 </div>
-<div class="wrap"><p class="note">주일에는 운동장을 주차장으로 씁니다. 처음 오시는 분은 전화로 길을 물어 주세요.</p></div></section>"""
+<p class="note">주일에는 운동장을 주차장으로 씁니다. 처음 오시는 분은 전화로 길을 물어 주세요.</p>
+</div></section>"""
     write("visit.html", page("오시는 길", body, "visit.html"))
 
 def build_favicon():
