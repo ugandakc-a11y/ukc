@@ -407,7 +407,7 @@ def build_home():
 <nav class="quick wrap" aria-label="바로가기">{quick}</nav>
 <section class="section tint boards-wrap"><div class="wrap boards">{boards}</div></section>
 <section class="section"><div class="wrap greet">
-<figure>{img("140186807194_01.jpg", "오성욱 담임목사")}</figure>
+<figure>{img("pastor_2026.jpg", "오성욱 담임목사")}</figure>
 <div><span class="qmark" aria-hidden="true">“</span><blockquote>땅 끝에서 주님의 이름으로 문안드립니다. 우간다 한인교회가 이곳 한인 사회와 현지인들에게 참된 하나님의 사랑과 기쁨이 되기를 소망합니다.</blockquote>
 <p class="sign">담임목사 오성욱 · <a href="about.html#greeting">인사말 전문 읽기</a></p></div>
 </div></section>
@@ -442,7 +442,7 @@ def build_about():
     body = f"""<div class="page-head"><div class="wrap"><h1 class="page-title">교회 소개</h1><p>우간다 한인교회는 2000년 1월 캄팔라에서 설립되었습니다.</p></div></div>
 <div class="wrap">
 <section class="two" id="greeting"><h2>담임목사 인사말</h2><div class="prose">
-<figure style="margin:0 0 24px;max-width:360px">{img("140186807194_01.jpg", "오성욱 담임목사")}</figure>
+<figure style="margin:0 0 24px;max-width:360px">{img("pastor_2026.jpg", "오성욱 담임목사")}</figure>
 {text_html(greet)}</div></section>
 <section class="two" id="vision"><h2>교회 표어</h2><div class="prose">
 {''.join(f'<p style="font-family:var(--serif);font-size:24px;margin:0 0 8px">{m}</p>' for m in CHURCH['motto'])}

@@ -147,7 +147,7 @@ h1,h2,h3{letter-spacing:-.025em}
 .greet{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:center}
 .greet figure{margin:0;position:relative;isolation:isolate}
 .greet figure::before{content:"";position:absolute;inset:22px -22px -22px 22px;border-radius:var(--r);background:var(--amber-soft);z-index:-1}
-.greet img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);background:var(--sand)}
+.greet img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:var(--r);background:var(--sand)}
 .greet .qmark{display:block;font-family:var(--serif);font-size:88px;line-height:.6;color:var(--amber);height:44px}
 .greet blockquote{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.4vw,29px);line-height:1.75;letter-spacing:-.03em}
 .greet .sign{margin-top:28px;color:var(--muted)}
