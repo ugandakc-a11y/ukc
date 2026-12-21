@@ -299,7 +299,15 @@ def text_html(t, raw=False):
     flush_t(); flush_p()
     return "\n".join(parts)
 
+# 하위 페이지 제목 칸 오른쪽 사진 (가장자리를 흐리게 처리)
+PAGE_PHOTO = {"about.html": "church_exterior.jpg", "worship.html": "20260101_newyear_04.jpg",
+              "mission.html": "140187288995_09.jpg", "news.html": "easter2025_06.jpg",
+              "gallery.html": "xmas2025_01.jpg", "life.html": "140187528120_01.jpg",
+              "visit.html": "140186808744_02.jpg"}
+
 def write(rel, content):
+    if rel in PAGE_PHOTO and '<div class="page-head">' in content:
+        content = content.replace('<div class="page-head">', f'<div class="page-head has-photo"><div class="ph-photo" aria-hidden="true"><span class="ph-amb" style="background-image:url(assets/photos/{PAGE_PHOTO[rel]})"></span><span class="ph-img" style="background-image:url(assets/photos/{PAGE_PHOTO[rel]})"></span></div>', 1)
     path = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, "w", encoding="utf-8").write(content)
