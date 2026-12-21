@@ -638,8 +638,6 @@ def build_visit():
 <p class="note">지도가 보이지 않으면 위의 '구글 지도로 길찾기'를 눌러 주세요. 휴대폰에서는 구글 지도 앱으로 바로 열립니다.</p>
 </div></section>
 <section class="section tint"><div class="wrap">
-<div class="section-head"><div><h2>약도</h2><p>주변의 큰 건물과 도로를 기준으로 그린 그림입니다.</p></div></div>
-<figure class="sketch-wrap">{sketch_map()}</figure>
 <div class="visit-grid">
 <div><h3>찾아오는 방법</h3><ol class="steps">
 <li>캄팔라 시내에서 엔테베 도로를 따라 남쪽으로 오다가 <b>루보와(Lubowa)</b>에서 동쪽(왼쪽)으로 들어옵니다. 엔테베 공항 쪽에서 오면 세구쿠(Seguku)를 지나 오른쪽으로 들어옵니다.</li>
