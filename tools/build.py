@@ -274,7 +274,7 @@ def build_posts():
             else:
                 body.append(text_html(b["text"]))
         if not body:
-            body.append("<p>원래 블로그에도 본문이 비어 있던 글입니다.</p>")
+            if p["logNo"] not in POST_UPDATES: body.append("<p>원래 블로그에도 본문이 비어 있던 글입니다.</p>")
         if p.get("videos"):
             body.append('<p>원래 글에 동영상이 있습니다. 아래 원문 링크에서 볼 수 있습니다.</p>')
         nav = ""
