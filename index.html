@@ -26,7 +26,14 @@
 </div></header>
 <main id="main">
 <h1 class="sr">우간다 한인교회</h1>
-<section aria-label="성탄절 예배 안내" style="background:#173f35;color:#fff;padding:18px 0"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between"><div><strong style="display:block;font-size:1.25rem">성탄절 예배 안내</strong><span>2026년 12월 25일 금요일 오전 11시 · 우간다 한인교회(캄팔라 루보와)</span></div><a href="visit.html" style="color:#fff;font-weight:700;text-underline-offset:4px">오시는 길 보기</a></div></section>
+<dialog id="christmas-popup" aria-labelledby="christmas-popup-title" style="border:0;border-radius:18px;padding:0;max-width:min(92vw,420px);width:420px;box-shadow:0 24px 70px rgba(0,0,0,.35);overflow:hidden">
+<style>#christmas-popup::backdrop{background:rgba(10,25,20,.62)}</style>
+<div style="background:#173f35;color:#fff;padding:28px 28px 20px;text-align:center"><div style="font-size:.85rem;letter-spacing:.18em;opacity:.85">CHRISTMAS SERVICE</div><h2 id="christmas-popup-title" style="margin:8px 0 0;font-size:1.7rem;line-height:1.25">성탄절 예배 안내</h2></div>
+<div style="padding:24px 28px 28px;text-align:center;color:#222"><p style="margin:0;font-size:1.2rem;font-weight:800">2026년 12월 25일 금요일<br>오전 11시</p><p style="margin:14px 0 22px;color:#555">우간다 한인교회 · 캄팔라 루보와</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a href="visit.html" style="background:#173f35;color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:999px">오시는 길 보기</a><button type="button" id="christmas-popup-close" style="background:#fff;color:#173f35;border:1px solid #173f35;font:inherit;font-weight:700;padding:11px 18px;border-radius:999px;cursor:pointer">닫기</button></div></div>
+</dialog>
+<script>
+(function(){var expiry=new Date('2026-12-25T21:00:00Z');if(new Date()>=expiry)return;var d=document.getElementById('christmas-popup');if(!d||typeof d.showModal!=='function')return;d.showModal();document.getElementById('christmas-popup-close').addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()});})();
+</script>
 <section class="hero" aria-roledescription="carousel" aria-label="교회 소개 화면">
 <div class="slide is-on" data-slide aria-roledescription="slide" aria-label="1 / 3">
 <img src="assets/photos/church_exterior.jpg" alt="" data-photo class="hero-img" decoding="async">
