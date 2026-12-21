@@ -234,8 +234,8 @@ def rejoin(t):
         out.append(ln)
     return "\n".join(out)
 
-def text_html(t):
-    t = rejoin(t)
+def text_html(t, raw=False):
+    t = t if raw else rejoin(t)
     # 블로그의 표(| a | b |)는 표로, 나머지는 문단으로
     parts, buf, rows = [], [], []
     def flush_p():
@@ -272,7 +272,7 @@ def build_posts():
             if "img" in b:
                 body.append(f'<figure>{img(b["img"], p["title"].strip() + " 사진", depth=1)}</figure>')
             else:
-                body.append(text_html(b["text"]))
+                body.append(text_html(b["text"], p.get("updated")))
         if not body:
             if p["logNo"] not in POST_UPDATES: body.append("<p>원래 블로그에도 본문이 비어 있던 글입니다.</p>")
         if p.get("videos"):
