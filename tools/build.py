@@ -95,7 +95,7 @@ MISSIONS = [
 POST_UPDATES = {
  "140187726533": """<section class="update">
 <h2>2026년 12월 기준 차량 렌트 정보</h2>
-<p>아래 2013년 글보다 기름값이 크게 올랐습니다. 대부분의 렌트 회사가 차량과 기사 비용만 받고 <b>기름값은 따로</b> 받습니다.</p>
+<p>대부분의 렌트 회사가 차량과 기사 비용만 받고 <b>기름값은 따로</b> 받습니다.</p>
 <div class="table-scroll"><table class="table"><thead><tr><th>차량</th><th>하루 요금 (기사 포함, 기름값 별도)</th></tr></thead><tbody>
 <tr><td>14인승 승합차 (도요타 하이에이스, 현지에서 &lsquo;드론&rsquo;)</td><td>약 35만 실링 (100달러 안팎)</td></tr>
 <tr><td>사파리 밴 (지붕 열리는 승합차)</td><td>약 90~120달러</td></tr>
@@ -286,7 +286,7 @@ def build_posts():
                   (f'<a href="{newer["logNo"]}.html">다음 글: {esc(newer["title"].strip())}</a>' if newer else "<span></span>") + "</div>"
         section = {"13": ("mission.html", "선교 사역"), "16": ("life.html", "우간다 생활정보"), "17": ("life.html", "우간다 생활정보"),
                    "18": ("life.html", "우간다 생활정보"), "19": ("life.html", "우간다 생활정보")}.get(p["cat"], ("news.html", "교회 소식"))
-        oldnote = '<p class="note">2013년에 쓴 글이라 지금과 다를 수 있습니다. <a href="../life.html">최신 우간다 생활정보</a>를 함께 확인하세요.</p>' if p["cat"] in ("16", "17", "18", "19") else ""
+        oldnote = '<p class="note">2013년에 쓴 글이라 지금과 다를 수 있습니다. <a href="../life.html">최신 우간다 생활정보</a>를 함께 확인하세요.</p>' if p["cat"] in ("16", "17", "18", "19") and p["logNo"] not in POST_UPDATES else ""
         first_text = next((b["text"] for b in p.get("blocks", []) if "text" in b), "")
         html_ = f"""<article class="article">
 <div class="crumb"><a href="../{section[0]}">{section[1]}</a></div>
