@@ -286,7 +286,7 @@ def build_posts():
                   (f'<a href="{newer["logNo"]}.html">다음 글: {esc(newer["title"].strip())}</a>' if newer else "<span></span>") + "</div>"
         section = {"13": ("mission.html", "선교 사역"), "16": ("life.html", "우간다 생활정보"), "17": ("life.html", "우간다 생활정보"),
                    "18": ("life.html", "우간다 생활정보"), "19": ("life.html", "우간다 생활정보")}.get(p["cat"], ("news.html", "교회 소식"))
-        oldnote = '<p class="note">2013년에 쓴 글이라 지금과 다를 수 있습니다. <a href="../life.html">최신 우간다 생활정보</a>를 함께 확인하세요.</p>' if p["cat"] in ("16", "17", "18", "19") and p["logNo"] not in POST_UPDATES else ""
+        oldnote = '<p class="note">2013년에 쓴 글이라 지금과 다를 수 있습니다. <a href="../life.html">최신 우간다 생활정보</a>를 함께 확인하세요.</p>' if p["cat"] in ("16", "17", "18", "19") and p["logNo"] not in POST_UPDATES and not p.get("updated") else ""
         first_text = next((b["text"] for b in p.get("blocks", []) if "text" in b), "")
         html_ = f"""<article class="article">
 <div class="crumb"><a href="../{section[0]}">{section[1]}</a></div>
@@ -296,7 +296,7 @@ def build_posts():
 <div class="body">
 {chr(10).join(body)}
 </div>
-{oldnote}{'' if p.get('source') == 'drive' else f'<p class="source">네이버 블로그에서 옮겨 온 글입니다. <a href="{p["url"]}">원문 보기</a></p>'}
+{oldnote}{'' if p.get('source') == 'drive' or p.get('updated') else f'<p class="source">네이버 블로그에서 옮겨 온 글입니다. <a href="{p["url"]}">원문 보기</a></p>'}
 {nav}
 </article>"""
         write(f"posts/{p['logNo']}.html", page(p["title"].strip(), html_, section[0], depth=1,
@@ -532,11 +532,11 @@ def build_life():
     old = [p for p in POSTS if p["cat"] in ("16", "17", "18", "19") and p["logNo"] not in EMPTY]
     body = f"""<div class="page-head"><div class="wrap"><h1 class="page-title">우간다 생활정보</h1><p>{LIFE_UPDATED} 기준으로 공식 자료를 확인해 정리했습니다.</p></div></div>
 <div class="wrap">
-<nav class="toc" aria-label="생활정보 목차">{toc}<a href="#archive">지난 블로그 글</a></nav>
+<nav class="toc" aria-label="생활정보 목차">{toc}<a href="#archive">생활·단기선교 글</a></nav>
 <p class="note">비자, 여행경보, 요금처럼 자주 바뀌는 내용이 많습니다. 출발 전에 아래 출처의 공식 안내를 꼭 다시 확인하세요.</p>
 {''.join(secs)}
 <section class="two" id="sources"><h2>출처</h2><ul class="sources">{src}</ul></section>
-<section class="two" id="archive"><h2>지난 블로그 글</h2><div><p style="margin-top:0">2013년에 교회 블로그에 쓴 생활·단기선교 글입니다. 기록으로 남겨 두었고, 요금과 규정은 위의 최신 정보를 따라 주세요.</p>{post_list(old, data=False)}</div></section>
+<section class="two" id="archive"><h2>생활·단기선교 글</h2><div><p style="margin-top:0">2026년 12월 기준으로 모두 새로 정리한 글입니다. 요금과 규정은 자주 바뀌니 출발 전 한 번 더 확인해 주세요.</p>{post_list(old, data=False)}</div></section>
 </div>"""
     write("life.html", page("우간다 생활정보", body, "life.html", desc="우간다 비자, 여행경보, 건강, 환율, 항공편, 국제학교 정보를 2026년 12월 기준으로 정리했습니다."))
 
