@@ -90,6 +90,28 @@ MISSIONS = [
     ("share", "이웃 나눔", "성탄 선물 나눔, 어르신 신발 선물, 바자회 수익금 전달로 이웃과 선교사님을 돕습니다.", "221164798546_01.jpg"),
 ]
 
+
+# 옛 글 위에 붙이는 최신 정보 (글 번호 -> HTML)
+POST_UPDATES = {
+ "140187726533": """<section class="update">
+<h2>2026년 12월 기준 차량 렌트 정보</h2>
+<p>아래 2013년 글보다 기름값이 크게 올랐습니다. 대부분의 렌트 회사가 차량과 기사 비용만 받고 <b>기름값은 따로</b> 받습니다.</p>
+<div class="table-scroll"><table class="table"><thead><tr><th>차량</th><th>하루 요금 (기사 포함, 기름값 별도)</th></tr></thead><tbody>
+<tr><td>14인승 승합차 (도요타 하이에이스, 현지에서 &lsquo;드론&rsquo;)</td><td>약 35만 실링 (100달러 안팎)</td></tr>
+<tr><td>사파리 밴 (지붕 열리는 승합차)</td><td>약 90~120달러</td></tr>
+<tr><td>코스터 버스 (25~30인승)</td><td>약 130~150달러부터</td></tr>
+<tr><td>대형 버스 (50~60인승)</td><td>약 350달러</td></tr>
+</tbody></table></div>
+<p>기사를 따로 구하면 하루 30~50달러 정도이며, 보통 기사의 식비와 숙박이 포함됩니다. 지방 장거리 일정은 시내 운행보다 비쌉니다.</p>
+<h3>기름값</h3>
+<p>2026년 초 리터당 5천 실링 안팎이던 기름값이, 7월 유류세 인상(리터당 200실링)과 실링 약세로 계속 올라 12월 캄팔라에서는 휘발유 7천 실링, 경유 7천5백 실링 가까이 됩니다. 지방은 조금 더 비쌉니다. 승합차와 버스는 대부분 경유차라 예산을 넉넉히 잡으세요.</p>
+<h3>마타투 (합승 승합차)</h3>
+<p>14인승 합승 승합차는 캄팔라 시내 한 번 타는 데 2천~4천 실링 정도였지만, 11월 기름값 상승으로 버스·합승 요금이 올랐고 12월에 더 오를 수 있습니다.</p>
+<p class="note">렌트 요금은 여러 렌트 회사가 2026년에 공개한 요금을 모은 참고 범위입니다. 계약 전에 기름값 포함 여부, 기사 숙박·식비, 보험, 차량 상태를 꼭 확인하고, 교회를 통해 믿을 만한 업체를 소개받는 것을 권합니다.</p>
+<p class="update-src">출처: Daily Monitor(2026년 12월 기름값 보도), AllAfrica(2026년 11월 버스 요금), TourHQ·Uganda Car Hire 등 렌트 업체의 2026년 요금 안내</p>
+</section>""",
+}
+
 EMPTY = {p["logNo"] for p in POSTS if not p["images"] and len(p["text"].strip(" .")) < 5}
 
 def esc(s): return html.escape(s or "", quote=True)
@@ -270,6 +292,7 @@ def build_posts():
 <div class="crumb"><a href="../{section[0]}">{section[1]}</a></div>
 <h1>{esc(p['title'].strip())}</h1>
 <div class="meta"><time datetime="{p['d'].isoformat()}">{p['d'].year}년 {p['d'].month}월 {p['d'].day}일</time><span>{CAT.get(p['cat'], '')}</span><span>사진 {len(p['images'])}장</span></div>
+{POST_UPDATES.get(p["logNo"], "")}
 <div class="body">
 {chr(10).join(body)}
 </div>
@@ -462,8 +485,9 @@ LIFE_GUIDE = [
    ("달러 환전", "고액권(100달러)이 환율을 더 잘 받습니다. 오래되거나 찢어진 지폐는 받지 않는 곳이 많으니 깨끗한 최근 발행 지폐를 가져오세요."),
    ("모바일 머니", "현지에서는 MTN 모바일머니(MoMo)와 에어텔 머니를 가게·택시 결제에 널리 씁니다."),
  ]),
- ("flight", "항공편", [
+ ("flight", "항공편과 교통", [
    ("한국에서 가는 길", "인천에서 엔테베(EBB) 직항은 없고, 한 번 갈아타는 노선이 일반적입니다. 에티오피아항공(아디스아바바 경유, 17시간 안팎), 에미레이트(두바이), 카타르항공(도하), 터키항공(이스탄불), 에티하드(아부다비) 등이 운항합니다."),
+   ("차량 렌트", '단기선교팀은 보통 기사가 딸린 14인승 승합차나 코스터 버스를 빌립니다. 2026년 기준 하루 100~150달러 안팎(기름값 별도)이고, 12월 캄팔라 기름값은 리터당 7천 실링을 넘었습니다. <a href="posts/140187726533.html">차량 렌트 자세히</a>'),
    ("공항", "엔테베 국제공항에서 캄팔라 시내까지는 보통 40분~1시간 걸립니다. 교회가 있는 루보와는 엔테베 도로 쪽이라 공항에서 비교적 가깝습니다."),
  ]),
  ("living", "생활 기반", [
@@ -495,6 +519,7 @@ LIFE_SOURCES = [
  ("미국 CDC – 에볼라 현황", "https://www.cdc.gov/ebola/situation-summary/index.html"),
  ("질병관리청 – 해외여행 감염병 정보", "https://kdca.go.kr/kdca/5488/subview.do"),
  ("우간다야생동물청(UWA)", "https://ugandawildlife.org"),
+ ("Daily Monitor – 2026년 12월 기름값", "https://www.monitor.co.ug/uganda/business/markets/fuel-prices-defy-falling-crude-with-diesel-nearing-shs7-500-5665806"),
 ]
 
 def build_life():

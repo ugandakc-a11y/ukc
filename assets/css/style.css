@@ -280,3 +280,12 @@ h1,h2,h3{letter-spacing:-.025em}
 .sources{margin:0;padding-left:18px;max-width:760px}
 .sources li{margin:4px 0}
 @media (max-width:440px){.brand-name small{display:none}}
+
+/* 옛 글 위 최신 정보 상자 */
+.update{background:#FFF8EC;border:1px solid var(--amber-soft);border-radius:14px;padding:24px 26px;margin:0 0 40px}
+.update h2{font-family:var(--serif);font-weight:500;font-size:22px;margin:0 0 12px;color:var(--forest)}
+.update h3{font-size:16px;margin:22px 0 6px;color:var(--forest)}
+.update p{margin:0 0 10px;white-space:normal}
+.update .table{font-size:15px;margin:6px 0 12px;background:#fff}
+.update .table td:first-child{white-space:normal}
+.update-src{font-size:13px;color:var(--muted)}
