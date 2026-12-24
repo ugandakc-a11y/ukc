@@ -502,9 +502,6 @@ def build_mission():
         secs.append(f'<section class="two" id="{k}"><h2>{t}</h2><div><p style="margin-top:0;max-width:40em">{d}</p>{post_list(groups[k], data=False)}</div></section>')
     body = f"""<div class="page-head"><div class="wrap"><h1 class="page-title">선교 사역</h1><p>한인 선교사님들, 베데스다 병원, 후원 교회와 함께 우간다 곳곳을 찾아갑니다.</p></div></div>
 <div class="wrap">{''.join(secs)}
-<section class="two" id="partners"><h2>함께한 교회와 기관</h2><div class="prose">
-<p>UBF 베데스다 병원(임현석 선교사), 물라고 국립병원 현지 의사들, 마케레레 의과대학생, 대구 은천교회, 창원왕성교회 단기선교팀, 뉴욕 뉴하트 미션교회, 안산동산교회(Good Partners), KEMAN 선교회와 함께 사역했습니다.</p>
-<p>단기선교를 준비하신다면 <a href="life.html">우간다 생활정보</a>에서 비자·여행경보·예방접종을 먼저 확인해 주세요.</p></div></section>
 </div>"""
     write("mission.html", page("선교 사역", body, "mission.html"))
 
