@@ -483,7 +483,7 @@ def build_worship():
 <section class="two"><h2>예배와 모임</h2><div class="table-scroll"><table class="table"><thead><tr><th>예배</th><th>시간</th></tr></thead><tbody>{rows}</tbody></table>
 <p class="note">2026년 예배안내 기준입니다.</p></div></section>
 <section class="two" id="annual"><h2>연간 일정</h2><div class="table-scroll"><table class="table"><thead><tr><th>월</th><th>예배와 행사</th></tr></thead><tbody>{ann}</tbody></table>
-<p class="note">매월 첫째 주일에는 구역 또는 부서별 헌신예배를 드립니다. 2018 연간계획표를 바탕으로 정리했습니다.</p></div></section>
+<p class="note">매월 첫째 주일에는 구역 또는 부서별 헌신예배를 드립니다.</p></div></section>
 <section class="two" id="feasts"><h2>절기 예배 기록</h2>{post_list([p for p in POSTS if re.search("부활|추수|성탄|크리스마스|신년|세족", p["title"]) and p["cat"] == "12"], data=False)}</section>
 </div>"""
     write("worship.html", page("예배 안내", body, "worship.html"))
