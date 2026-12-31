@@ -27,7 +27,7 @@ CHURCH = {
     "motto": ["은혜의 샘이 넘치는 아름다운 교회", "사랑과 기쁨을 주는 행복한 교회", "내일을 내다보는 희망찬 교회"],
 }
 
-WORSHIP = [  # 2018년도 예배안내 글 기준
+WORSHIP = [  # 2026년 예배안내 기준
     ("주일예배", "주일 오전 11시"),
     ("가정예배", "가정마다 자유롭게"),
     ("성경읽기", "매일 자유롭게"),
@@ -481,7 +481,7 @@ def build_worship():
     body = f"""<div class="page-head"><div class="wrap"><h1 class="page-title">예배 안내</h1><p>담임목사 {CHURCH['pastor']} · 문의 {CHURCH['phone_local']}</p></div></div>
 <div class="wrap">
 <section class="two"><h2>예배와 모임</h2><div class="table-scroll"><table class="table"><thead><tr><th>예배</th><th>시간</th></tr></thead><tbody>{rows}</tbody></table>
-<p class="note">2018년 예배안내 기준입니다. 방문 전에 교회로 한 번 확인해 주세요.</p></div></section>
+<p class="note">2026년 예배안내 기준입니다.</p></div></section>
 <section class="two" id="annual"><h2>연간 일정</h2><div class="table-scroll"><table class="table"><thead><tr><th>월</th><th>예배와 행사</th></tr></thead><tbody>{ann}</tbody></table>
 <p class="note">매월 첫째 주일에는 구역 또는 부서별 헌신예배를 드립니다. 2018 연간계획표를 바탕으로 정리했습니다.</p></div></section>
 <section class="two" id="feasts"><h2>절기 예배 기록</h2>{post_list([p for p in POSTS if re.search("부활|추수|성탄|크리스마스|신년|세족", p["title"]) and p["cat"] == "12"], data=False)}</section>
